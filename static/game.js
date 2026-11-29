@@ -19,6 +19,7 @@ const countryCodes = new Map([
   ['China', 'cn'],
   ['France', 'fr'],
   ['Germany', 'de'],
+  ['Nazi Germany', 'de-historical'],
   ['Italy', 'it'],
   ['Japan', 'jp'],
   ['New Zealand', 'nz'],
