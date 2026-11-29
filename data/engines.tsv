@@ -24,8 +24,8 @@ aj60a|AJ-60A|Aluminum|Ammonium perchlorate|Solid motor|Booster|Aerojet|United St
 gem63|GEM 63|Aluminum|Ammonium perchlorate|Solid motor|Booster|Northrop Grumman|United States|Atlas V|2020|GEM-63;Atlas V GEM booster
 gem63xl|GEM 63XL|Aluminum|Ammonium perchlorate|Solid motor|Booster|Northrop Grumman|United States|Vulcan Centaur|2024|GEM-63XL;Vulcan solid booster
 h1|Rocketdyne H-1|Kerosene|Liquid oxygen|Gas-generator|First|Rocketdyne|United States|Saturn I;Saturn IB|1961|H1;Saturn I first stage;Saturn IB first stage;S-IB engine
-lr89|Rocketdyne LR89|Kerosene|Liquid oxygen|Gas-generator|Booster|Rocketdyne|United States|Atlas-Centaur|1957|LR-89;Atlas booster engine
-lr105|Rocketdyne LR105|Kerosene|Liquid oxygen|Gas-generator|First|Rocketdyne|United States|Atlas-Centaur|1957|LR-105;Atlas sustainer
+lr89|Rocketdyne LR89|Kerosene|Liquid oxygen|Gas-generator|Booster|Rocketdyne|United States|Atlas-Centaur;Mercury-Atlas;Gemini Atlas-Agena|1957|LR-89;Atlas booster engine;Mercury Atlas booster;Mercury Atlas booster engine;Friendship 7 Atlas booster;Gemini Atlas Agena booster
+lr105|Rocketdyne LR105|Kerosene|Liquid oxygen|Gas-generator|First|Rocketdyne|United States|Atlas-Centaur;Mercury-Atlas;Gemini Atlas-Agena|1957|LR-105;Atlas sustainer;Mercury Atlas sustainer;Friendship 7 sustainer;Gemini Atlas Agena sustainer
 kestrel|SpaceX Kestrel|Kerosene|Liquid oxygen|Pressure-fed|Second|SpaceX|United States|Falcon 1|2006|Falcon 1 upper stage;Falcon 1 second stage engine
 viking5|Viking 5C|UH 25|Dinitrogen tetroxide|Gas-generator|First|Snecma|France|Ariane 3;Ariane 4|1984|Viking 5;Ariane 4 first stage engine;Ariane 3 core engine
 viking4|Viking 4B|UH 25|Dinitrogen tetroxide|Gas-generator|Second|Snecma|France|Ariane 3;Ariane 4|1984|Viking 4;Ariane 4 second stage engine
@@ -103,3 +103,53 @@ x15thrusters|X-15 reaction control thrusters|Hydrogen peroxide|None|Monopropella
 gamma8|Gamma 8|Kerosene|Hydrogen peroxide|Gas-generator|First|Bristol Siddeley|United Kingdom|Black Arrow|1969|Gamma Eight;Bristol Siddeley Gamma 8;Rolls-Royce Gamma 8;Black Arrow first stage;Black Arrow stage 1;Black Arrow 1st stage;Black Arrow main engine;Black Arrow booster
 gamma2|Gamma 2|Kerosene|Hydrogen peroxide|Gas-generator|Second|Bristol Siddeley|United Kingdom|Black Arrow|1969|Gamma Two;Double Gamma;Bristol Siddeley Gamma 2;Rolls-Royce Gamma 2;Black Arrow second stage;Black Arrow stage 2;Black Arrow 2nd stage
 waxwing|Waxwing|Plastic composite|Unknown|Solid motor|Second|Bristol Aerojet|United Kingdom|Black Arrow|1970|Bristol Aerojet Waxwing;Waxwing apogee motor;Black Arrow third stage;Black Arrow stage 3;Black Arrow 3rd stage;Black Arrow kick stage;Black Arrow apogee motor;Prospero kick motor
+redstonea7|Mercury-Redstone A-7|Ethanol|Liquid oxygen|Gas-generator|First|Rocketdyne|United States|Mercury-Redstone|1960|A7;Rocketdyne A-7;Redstone engine;Mercury Redstone first stage;Freedom 7 booster;Liberty Bell 7 booster
+lr101|Rocketdyne LR101|Kerosene|Liquid oxygen|Pressure-fed|First|Rocketdyne|United States|Atlas-Centaur;Mercury-Atlas;Gemini Atlas-Agena|1957|LR-101;Atlas vernier;Mercury Atlas steering engine;Mercury Atlas vernier;Atlas Agena vernier
+mercuryles|Mercury launch escape motor|Solid propellant|Unknown|Solid motor|Spacecraft|Grand Central Rocket Company|United States|Mercury spacecraft;Mercury Little Joe|1959|Mercury escape tower;Mercury abort motor;Mercury LES;Mercury escape rocket;Little Joe escape motor
+mercuryjettison|Mercury tower jettison motor|Solid propellant|Unknown|Solid motor|Spacecraft|Atlantic Research Corporation|United States|Mercury spacecraft;Mercury Little Joe|1959|Mercury tower jettison rocket;Mercury tower separation motor;Mercury tower release
+mercuryposi|Mercury posigrade motor|Solid propellant|Unknown|Solid motor|Spacecraft|Atlantic Research Corporation|United States|Mercury spacecraft|1960|Mercury posigrade;Mercury posigrade rocket;Mercury capsule separation motor;Mercury posigrades
+mercuryretro|Mercury TE-316 retrorocket|Solid propellant|Unknown|Solid motor|Spacecraft|Thiokol|United States|Mercury spacecraft|1960|TE-316;Mercury retro;Mercury retrograde rocket;Mercury retro pack;Mercury retrorockets;Mercury deorbit motor;Friendship 7 retrorocket;Freedom 7 retro pack
+mercuryrcs|Mercury attitude control thrusters|Hydrogen peroxide|None|Monopropellant|Spacecraft|Bell Aircraft|United States|Mercury spacecraft|1960|Mercury RCS;Mercury attitude control system;Mercury peroxide thrusters;Mercury capsule thruster
+ljpollux|Little Joe Pollux|Solid propellant|Unknown|Solid motor|First|Thiokol|United States|Mercury Little Joe|1959|Pollux;Little Joe Pollux motor;XM33E4
+ljcastor|Little Joe Castor|Solid propellant|Unknown|Solid motor|First|Thiokol|United States|Mercury Little Joe|1959|Little Joe Castor motor;XM33E2;Mercury Castor
+ljrecruit|Little Joe Recruit|Solid propellant|Unknown|Solid motor|Booster|Thiokol|United States|Mercury Little Joe|1959|Recruit;Little Joe auxiliary booster;XM19E1;Mercury Recruit
+lr87aj7|Aerojet LR87-AJ-7|Aerozine 50|Dinitrogen tetroxide|Gas-generator|First|Aerojet|United States|Gemini-Titan II|1964|LR87;YLR87-AJ-7;Titan II GLV first stage;Gemini first stage;Gemini Titan booster;Titan II first stage
+lr91aj7|Aerojet LR91-AJ-7|Aerozine 50|Dinitrogen tetroxide|Gas-generator|Second|Aerojet|United States|Gemini-Titan II|1964|LR91;YLR91-AJ-7;Titan II GLV second stage;Gemini second stage;Gemini Titan upper stage;Titan II second stage
+geminioams|Gemini OAMS thrusters|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Rocketdyne|United States|Gemini spacecraft|1965|OAMS;Gemini orbital thrusters;Gemini orbit attitude and maneuvering system;Gemini maneuvering engine;Gemini translation thrusters;SE-7
+geminircs|Gemini reentry control thrusters|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Rocketdyne|United States|Gemini spacecraft|1965|Gemini RCS;Gemini reentry control system;Gemini reentry thrusters;SE-6
+geminiretro|Gemini TE-385 retrorocket|Solid propellant|Unknown|Solid motor|Spacecraft|Thiokol|United States|Gemini spacecraft|1965|TE-385;TE-M-385;Gemini retro;Gemini retrograde motor;Gemini retrorockets;Gemini deorbit motor;Gemini retro pack
+bell8247|Bell 8247 Agena main engine|UDMH|Inhibited red fuming nitric acid|Gas-generator|Second / Spacecraft|Bell Aerosystems|United States|Gemini Atlas-Agena|1965|Model 8247;Gemini Agena main engine;Gemini docking target engine;Agena primary propulsion system;Gemini Agena PPS
+bell8250|Bell 8250 Agena secondary thrusters|UDMH|Mixed oxides of nitrogen|Pressure-fed|Spacecraft|Bell Aerosystems|United States|Gemini Atlas-Agena|1965|Model 8250;Gemini Agena SPS;Agena secondary propulsion system;Gemini Agena maneuvering thrusters
+slvs1|SLV-3 first-stage motor|PBAN|Ammonium perchlorate|Solid motor|First|ISRO|India|SLV-3|1979|SLV3 first stage;SLV3 stage 1;Satellite Launch Vehicle first stage;Rohini launcher first stage
+slvs2|SLV-3 second-stage motor|PBAN|Ammonium perchlorate|Solid motor|Second|ISRO|India|SLV-3|1979|SLV3 second stage;SLV3 stage 2;Satellite Launch Vehicle second stage
+slvs3|SLV-3 third-stage motor|HEF-20|Ammonium perchlorate|Solid motor|Second|ISRO|India|SLV-3|1979|SLV3 third stage;SLV3 stage 3;Satellite Launch Vehicle third stage
+slvs4|SLV-3 fourth-stage motor|HEF-20|Ammonium perchlorate|Solid motor|Second|ISRO|India|SLV-3|1979|SLV3 fourth stage;SLV3 stage 4;Rohini launcher kick stage
+aslvas0|ASLV strap-on motor|HTPB|Ammonium perchlorate|Solid motor|Booster|ISRO|India|ASLV|1987|AS0;ASLV stage zero;ASLV booster;Augmented Satellite Launch Vehicle booster
+aslvas1|ASLV AS1 core motor|HTPB|Ammonium perchlorate|Solid motor|First|ISRO|India|ASLV|1987|AS1;ASLV core;ASLV first stage;ASLV stage 1
+aslvas2|ASLV AS2 motor|HTPB|Ammonium perchlorate|Solid motor|Second|ISRO|India|ASLV|1987|AS2;ASLV second stage;ASLV stage 2
+aslvas3|ASLV AS3 motor|HEF-20|Ammonium perchlorate|Solid motor|Second|ISRO|India|ASLV|1987|AS3;ASLV third stage;ASLV stage 3
+aslvas4|ASLV AS4 motor|HEF-20|Ammonium perchlorate|Solid motor|Second|ISRO|India|ASLV|1987|AS4;ASLV fourth stage;ASLV stage 4;ASLV kick stage
+ps1|PSLV PS1 core motor|HTPB|Ammonium perchlorate|Solid motor|First|ISRO|India|PSLV;GSLV Mk I;GSLV Mk II|1993|S125;S138;S139;PSLV first stage;Polar Satellite Launch Vehicle core;GSLV solid core;GSLV first stage
+psom|PSLV strap-on motor|HTPB|Ammonium perchlorate|Solid motor|Booster|ISRO|India|PSLV|1993|PSOM;PSOM-XL;PSLV XL strap on;PSLV booster;PSLV strap-on booster;PSLV solid booster
+vikas|Vikas|UH 25|Dinitrogen tetroxide|Gas-generator|Booster / First / Second|ISRO|India|PSLV;GSLV Mk I;GSLV Mk II;LVM3|1993|ISRO Vikas;High Thrust Vikas;PS2;PSLV second stage;GSLV second stage;GSLV liquid booster;GSLV strap on;L40;GS2;L110;LVM3 core;GSLV Mk III core
+hps3|PSLV third-stage motor|HTPB|Ammonium perchlorate|Solid motor|Second|ISRO|India|PSLV|1993|PS3;HPS3;S7;PSLV stage 3;PSLV third stage
+ps4|PSLV PS4 engine|Monomethylhydrazine|MON-3|Pressure-fed|Second|ISRO|India|PSLV|1993|PSLV fourth stage;PSLV stage 4;PS4 engine;L2.5;PSLV upper stage
+kvd1|KVD-1|Hydrogen|Liquid oxygen|Fuel-rich staged combustion|Second|KB Khimmash|Russia|GSLV Mk I|2001|KVD1M;GSLV Mk I third stage;GSLV Mark 1 cryogenic engine;GSLV Russian upper stage;12KRB
+ce75|CE-7.5|Hydrogen|Liquid oxygen|Fuel-rich staged combustion|Second|ISRO|India|GSLV Mk II|2010|CE7.5;GSLV Mk II upper stage;GSLV indigenous cryogenic engine;GSLV Mark 2 third stage;GSLV CUS
+s200|S200 solid booster|HTPB|Ammonium perchlorate|Solid motor|Booster|ISRO|India|LVM3|2014|S-200;HS200;LVM3 booster;LVM3 solid booster;GSLV Mk III booster;Chandrayaan 3 launch booster
+ce20|CE-20|Hydrogen|Liquid oxygen|Gas-generator|Second|ISRO|India|LVM3|2017|C25;C25 cryogenic stage;LVM3 upper stage;GSLV Mk III cryogenic engine;LVM3 third stage;Chandrayaan 3 launcher upper stage
+se2000|SE2000|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|First|ISRO|India|LVM3 SC120 upgrade (planned)||SCE-200;SCE200;SC120;ISRO semi cryogenic engine;LVM3 semi cryogenic core
+ss1|SSLV SS1 motor|HTPB|Ammonium perchlorate|Solid motor|First|ISRO|India|SSLV|2022|SSLV first stage;SSLV stage 1;Small Satellite Launch Vehicle first stage
+ss2|SSLV SS2 motor|HTPB|Ammonium perchlorate|Solid motor|Second|ISRO|India|SSLV|2022|SSLV second stage;SSLV stage 2;Small Satellite Launch Vehicle second stage
+ss3|SSLV SS3 motor|HTPB|Ammonium perchlorate|Solid motor|Second|ISRO|India|SSLV|2022|SSLV third stage;SSLV stage 3;Small Satellite Launch Vehicle third stage
+vtm50|SSLV VTM 50 N thruster|Monomethylhydrazine|MON-3|Pressure-fed|Second|ISRO|India|SSLV|2022|VTM;SSLV velocity trimming module;SSLV terminal stage;SSLV fourth stage;SSLV 50N
+lam440|ISRO 440 N liquid apogee motor|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|ISRO|India|INSAT-2A;Mars Orbiter Mission;Chandrayaan-1;Chandrayaan-2;Chandrayaan-3|1992|440N LAM;ISRO LAM;Mangalyaan main engine;Mars Orbiter main engine;Chandrayaan propulsion module main engine;INSAT apogee engine
+isro22n|ISRO 22 N spacecraft thruster|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|ISRO|India|INSAT-2A;Mars Orbiter Mission;Chandrayaan-1;Chandrayaan-2;Chandrayaan-3|1992|ISRO 22N;INSAT attitude thruster;Mangalyaan attitude thruster;Chandrayaan orbiter thruster
+vikram800|Vikram 800 N landing engine|Monomethylhydrazine|MON-3|Pressure-fed|Spacecraft|ISRO|India|Chandrayaan-2;Chandrayaan-3|2019|Vikram lander engine;Chandrayaan descent engine;Vikram throttleable engine;Chandrayaan 3 landing engine
+vikram58|Vikram 58 N attitude thruster|Monomethylhydrazine|MON-3|Pressure-fed|Spacecraft|ISRO|India|Chandrayaan-2;Chandrayaan-3|2019|Vikram RCS;Vikram attitude thruster;Chandrayaan lander thruster;Vikram 58N
+kalam80|Vikram-S Kalam-80|Solid propellant|Unknown|Solid motor|First|Skyroot Aerospace|India|Vikram-S|2022|Kalam 80;Vikram S main engine;Prarambh motor;Skyroot suborbital engine
+kalam1200|Kalam-1200|Solid propellant|Unknown|Solid motor|First|Skyroot Aerospace|India|Vikram-1|2026|Vikram 1 first stage;Vikram I first stage;Skyroot first stage;Aagaman first stage
+kalam250|Kalam-250|Solid propellant|Unknown|Solid motor|Second|Skyroot Aerospace|India|Vikram-1|2026|Vikram 1 second stage;Vikram I second stage;Aagaman second stage
+kalam100|Kalam-100|Solid propellant|Unknown|Solid motor|Second|Skyroot Aerospace|India|Vikram-1|2026|Vikram 1 third stage;Vikram I third stage;Aagaman third stage
+skyrootraman|Skyroot Raman thrusters|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Second|Skyroot Aerospace|India|Vikram-1|2026|Raman I;Raman II;Raman 1;Raman 2;Vikram 1 fourth stage;Vikram I kick stage;Vikram orbital adjustment module
+agnilet|Agnilet (SOrTeD)|Kerosene|Liquid oxygen|Pressure-fed|First|Agnikul Cosmos|India|Agnibaan SOrTeD|2024|Agnilet;Agnibaan demonstrator engine;Agnibaan first flight;Agnikul rocket engine;SOrTeD engine
