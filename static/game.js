@@ -34,6 +34,7 @@ const propellantSymbols = new Map([
   ['Liquid oxygen', 'LOX'],
   ['Methane', 'CH₄'],
   ['Kerosene', 'RP-1'],
+  ['Ethanol', 'EtOH'],
   ['Aluminum', 'Al'],
   ['Xenon', 'Xe'],
   ['Argon', 'Ar'],
@@ -95,11 +96,14 @@ const shortLabels = {
   'Saturn I': 'S-I', 'Saturn IB': 'S-IB', 'Saturn V': 'S-V', 'Atlas-Centaur': 'AC',
   'Atlas III': 'AT3', 'Atlas V': 'AT5', 'Delta IV': 'D-IV', 'New Glenn': 'NG',
   'New Shepard': 'NS', 'Deep Space 1': 'DS1', 'Vulcan Centaur': 'VC',
+  'Walther Zarges': 'WZ', 'German Army Ordnance': 'HWA',
+  'Aggregat A2': 'A2', 'Aggregat A3': 'A3', 'Aggregat A5': 'A5', 'Aggregat A4 (V-2)': 'V-2',
   'Not flowned': 'N/F', 'Unknown': 'N/A',
 };
 
 const engineLabels = {
   s5400: '11D33',
+  aggregata2: 'A2', aggregata3: 'A3/5', aggregata4: 'V-2',
   ccesrm: 'CCE', castor4axl: '4A-XL', r1e: 'R-1E', srba: 'SRB-A',
   rd0107: '0107', rd0110r: '0110R',
   merlinsl: 'MSL', merlinvac: 'MVAC', vulcain2: 'VUL-2', vulcain21: 'V2.1',

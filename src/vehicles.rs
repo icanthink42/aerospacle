@@ -84,6 +84,14 @@ const VEHICLES: &[Vehicle] = &[
     vehicle!("bepicolombo", "BepiColombo"),
     vehicle!("voyager", "Voyager and Cassini", "Voyager", "Cassini"),
     vehicle!("ad-astra", "Ad Astra ground demonstrators"),
+    vehicle!("aggregat-a2", "Aggregat A2"),
+    vehicle!(
+        "aggregat-a3-a5",
+        "Aggregat A3 / A5",
+        "Aggregat A3",
+        "Aggregat A5"
+    ),
+    vehicle!("aggregat-a4", "Aggregat A4 (V-2)"),
 ];
 
 #[derive(Serialize)]
@@ -117,6 +125,8 @@ pub async fn list(State(catalog): State<Arc<Catalog>>) -> Json<Vec<VehicleCard>>
                     "voyager" => Some("Voyager illustration"),
                     "nasa-electric" => Some("Dawn spacecraft model"),
                     "ad-astra" => Some("VASIMR ground test hardware"),
+                    "aggregat-a2" => Some("A2 museum replica"),
+                    "aggregat-a3-a5" => Some("A3 at Kummersdorf"),
                     _ => None,
                 },
                 photo: photos_url(&VEHICLE_PHOTOS, "vehicles", vehicle.id),

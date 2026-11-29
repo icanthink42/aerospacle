@@ -52,3 +52,5 @@ Launch vehicle photos sourced via the Launch Library catalog.
 - [Long March 7](https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/long_march_7_image_20210513083007.jpeg)
 - [Long March 8](https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/cz-8_liftoff_2_image_20240315183218.jpg)
 - [Eutelsat 172B · Airbus Defence and Space via ESA](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2017/10/eutelsat-172b/17208210-1-eng-GB/Eutelsat-172B_pillars.jpg)
+- [Aggregat A2 replica at Kummersdorf and historical photograph of the A3 on test stand 4 · Raketenflugplatz Berlin, Kummersdorf museum photo essay](https://raketenflugplatz-berlin.de/kumm.htm)
+- [Aggregat A4 (V-2), center of the museum display · Smithsonian National Air and Space Museum, A19600342000](https://airandspace.si.edu/collection-objects/missile-surface-surface-v-2-4/nasm_A19600342000)
