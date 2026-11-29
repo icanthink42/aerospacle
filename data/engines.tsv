@@ -30,8 +30,8 @@ kestrel|SpaceX Kestrel|Kerosene|Liquid oxygen|Pressure-fed|Second|SpaceX|United 
 viking5|Viking 5C|UH 25|Dinitrogen tetroxide|Gas-generator|First|Snecma|France|Ariane 3;Ariane 4|1984|Viking 5;Ariane 4 first stage engine;Ariane 3 core engine
 viking4|Viking 4B|UH 25|Dinitrogen tetroxide|Gas-generator|Second|Snecma|France|Ariane 3;Ariane 4|1984|Viking 4;Ariane 4 second stage engine
 viking6|Viking 6|UH 25|Dinitrogen tetroxide|Gas-generator|Booster|Snecma|France|Ariane 4|1988|Ariane 4 liquid booster engine;Ariane 44L booster
-pap|Ariane PAP Solid Booster Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|Aérospatiale|France|Ariane 3;Ariane 4|1984|PAP;Ariane 3 solid booster;Ariane 4 solid booster
-p230|Ariane 5 MPS Solid Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|Europropulsion|France|Ariane 5|1996|P230;P241;Ariane 5 solid booster;EAP motor
+pap|Ariane PAP Solid Booster Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|SNIA-BPD|Italy|Ariane 3;Ariane 4|1984|PAP;Ariane 3 solid booster;Ariane 4 solid booster
+p230|Ariane 5 MPS Solid Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|Europropulsion|France / Italy|Ariane 5|1996|P230;P241;Ariane 5 solid booster;EAP motor
 aestus|Aestus|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Second|Airbus Defence and Space|Germany|Ariane 5|1997|Ariane 5 EPS engine;Ariane 5 ES upper stage
 castor30|Castor 30|Aluminum|Ammonium perchlorate|Solid motor|Second|ATK|United States|Antares 100;Antares 230|2013|CASTOR 30A;CASTOR 30B;CASTOR 30XL;Antares upper stage
 rd108|RD-108|Kerosene|Liquid oxygen|Gas-generator|First|OKB-456|Soviet Union|R-7;Sputnik;Vostok;Soyuz;Molniya|1957|RD108;Soyuz core engine;Sputnik core engine
@@ -73,7 +73,7 @@ srb3|Japan SRB-3|Aluminum|Ammonium perchlorate|Solid motor|Booster|IHI Aerospace
 yf100|YF-100|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|Booster / First|AALPT|China|Long March 5;Long March 6;Long March 7;Long March 8|2015|YF100;Long March 5 booster engine
 yf77|YF-77|Hydrogen|Liquid oxygen|Gas-generator|First|AALPT|China|Long March 5|2016|YF77;Long March 5 core engine
 yf75d|YF-75D|Hydrogen|Liquid oxygen|Expander|Second|AALPT|China|Long March 5|2016|YF75D;Long March 5 upper stage engine
-s592|Fregat S5.92|UDMH|Dinitrogen tetroxide|Pressure-fed|Second|KB Khimmash|Russia|Soyuz|2000|Fregat engine;Fregat upper stage;S5.92 rocket engine
+s592|Fregat S5.92|UDMH|Dinitrogen tetroxide|Gas-generator|Second|KB Khimmash|Soviet Union|Soyuz|1988|Fregat engine;Fregat upper stage;S5.92 rocket engine;Phobos 1 main engine;Phobos 2 main engine
 rd191|RD-191|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|Booster / First|NPO Energomash|Russia|Angara|2014|RD191;Angara first stage engine
 rd181|RD-181|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|First|NPO Energomash|Russia|Antares 230|2016|RD181;Antares 230 engine
 mr103|Aerojet Rocketdyne MR-103|Hydrazine|None|Monopropellant|Spacecraft|Aerojet Rocketdyne|United States|Voyager;Cassini;Dawn;DART|1977|MR103;MR-103G;DART hydrazine thruster;Voyager attitude control thruster;Cassini attitude control thruster

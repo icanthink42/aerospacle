@@ -24,6 +24,10 @@ Country flags use [flag-icons](https://github.com/lipis/flag-icons) under the in
 
 ## Catalog coverage notes
 
+The S5.92 country and first-flight clues follow the engine family back to the Soviet Phobos missions in 1988. Fregat later used the same gas-generator engine family. [Lavochkin’s Fregat engine history, pp. 41–43](https://www.laspace.ru/upload/iblock/db0/db01beb741f3e811d58abadbb4fae34a.pdf)
+
+The Ariane 3/4 PAP entry credits the Italian motor manufacturer SNIA-BPD. The Ariane 5 MPS and P120C entries both credit Europropulsion and use the same France / Italy country clue. [ESA’s history of SNIA-BPD](https://www.esa.int/articles/about-us/who-we-are/history/antonio-fabrizi-from-nuts-and-bolts-to-europe-s-launchers-of-tomorrow) · [ESA’s Ariane 5 booster overview](https://www.esa.int/Enabling_Support/Space_Transportation/Ariane/Ariane_5_boosters_EAP)
+
 The H-IIA card includes its optional Castor IVA-XL strap-on booster. H-IIA and H-IIB share the LE-7A, LE-5B, and SRB-A motor families. [JAXA engine overview](https://www.jaxa.jp/projects/rockets/h2a/engine/index_j.html) · [JAXA booster selection](https://www.jaxa.jp/press/nasda/2001/h2af2junbi_011022_j.html) · [JAXA SRB-A flight history](https://www.rocket.jaxa.jp/rocket/engine/srba/)
 
 New Shepard’s escape motor first flew in the 2012 pad escape test. The fuel clue uses the FAA’s HTPB designation. The oxidizer is listed as unknown. Both Shuttle RCS entries use Marquardt as their original supplier. [Aerojet flight announcement](https://www.spacefoundation.org/2012/10/25/aerojet-motor-plays-key-role-in-successful-blue-origin-pad-escape-test/) · [FAA environmental assessment](https://www.faa.gov/about/office_org/headquarters_offices/ast/media/Blue_Origin_Supplemental_EA_and_FONSI.pdf) · [NASA Shuttle thruster overview](https://ntrs.nasa.gov/api/citations/19910018886/downloads/19910018886.pdf)
