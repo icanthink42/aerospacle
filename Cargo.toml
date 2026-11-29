@@ -2,6 +2,7 @@
 name = "aerospacle"
 version = "0.1.0"
 edition = "2024"
+default-run = "aerospacle"
 
 [dependencies]
 axum = "0.8"
@@ -10,3 +11,9 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 strsim = "0.11"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower = "0.5"
+vercel_runtime = { version = "2.4", features = ["axum"] }
+
+[[bin]]
+name = "game"
+path = "api/game.rs"
