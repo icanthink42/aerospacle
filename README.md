@@ -8,7 +8,7 @@ You get six guesses per daily puzzle. The puzzle changes at midnight Pacific tim
 
 Select **Endless** for unlimited six-guess rounds. After each win or loss, select **Next engine** to continue. Endless cycles through the catalog in a shuffled order and saves your current round separately from the daily puzzle.
 
-The [starter catalog](data/engines.tsv) contains 98 engines and thrusters, covering boosters, upper stages, spacecraft, and ground demonstrators. Entries may represent engine families. Years refer to the earliest launch carrying the listed family.
+The [starter catalog](data/engines.tsv) contains 101 engines and thrusters, covering boosters, upper stages, spacecraft, and ground demonstrators. Entries may represent engine families. Years refer to the earliest launch carrying the listed family.
 
 Search ignores punctuation, spacing, and case. Longer aliases allow small typos when the closest match is unique. Shared vehicle names appear as multiple choices. Suggestions show the alias that matched your query.
 
@@ -45,3 +45,5 @@ Energia’s RD-0120 first flew in 1987. The game groups the core under **First**
 The RD-0146 family includes the RD-0146D and RD-0146D-1 variants developed for Angara’s planned KVTK upper stage. Its first firing in 2001 was a ground test, so the first-flight clue is “Not flowned.” [KBKhA engine family](https://kbkha.ru/deyatel-nost/raketnye-dvigateli-dlya-kosmicheskoy-otrasli/raketnye-dvigateli-ao-kbha/rd0146-rd0146d-rd0146d-1/) · [KBKhA history](https://kbkha.ru/en/o-kompanii/istoriya/)
 
 NERVA and Timberwind are unflown U.S. nuclear thermal engine families. The fuel clue records hydrogen as the propellant, and the oxidizer clue is “None.” Aerojet built NERVA experimental engines for ground tests. Its Saturn V listing refers to a proposed nuclear upper stage. Timberwind’s maker clue credits Grumman as the lead industrial contractor, and its stage clue reflects the upper-stage concept studied under the follow-on Space Nuclear Thermal Propulsion (SNTP) program. [NASA’s NERVA history](https://www.nasa.gov/rocket-systems-area-nuclear-rockets/) · [GAO program history](https://www.gao.gov/products/t-nsiad-93-2) · [Idaho National Laboratory history, chapter 8](https://inl.gov/content/uploads/2026/03/Atomic-Power-in-Space-II-A-History_Chapters_6-10.pdf)
+
+The X-15 card groups both main propulsion installations under **First** and its attitude-control thrusters under **Spacecraft**. The 1959 clue is for the X-15’s twin XLR-11 installation. The XLR-99 Pioneer followed in 1960. The Bell thrusters also use 1960, when they were first tested in flight aboard the carrier aircraft. They first controlled the free-flying X-15 in 1961. [NASA’s X-15 flight history](https://www.nasa.gov/wp-content/uploads/2015/01/601242main_x15extendingfrontiersflight-ebook.pdf) · [NASA’s X-15 contractor history](https://www.nasa.gov/history/SP-4219/Chapter6.html)

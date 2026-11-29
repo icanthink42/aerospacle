@@ -36,6 +36,8 @@ const propellantSymbols = new Map([
   ['Methane', 'CH₄'],
   ['Kerosene', 'RP-1'],
   ['Ethanol', 'EtOH'],
+  ['Ammonia', 'NH₃'],
+  ['Hydrogen peroxide', 'H₂O₂'],
   ['Aluminum', 'Al'],
   ['Xenon', 'Xe'],
   ['Argon', 'Ar'],
@@ -101,10 +103,12 @@ const shortLabels = {
   'Aggregat A2': 'A2', 'Aggregat A3': 'A3', 'Aggregat A5': 'A5', 'Aggregat A4 (V-2)': 'V-2',
   'Nuclear thermal': 'NTP', 'SNTP upper stage (proposed)': 'SNTP',
   'Saturn V nuclear upper stage (proposed)': 'S-V', 'Grumman': 'GRUM',
+  'Reaction Motors': 'RMI', 'Bell Aircraft': 'BELL',
   'Not flowned': 'N/F', 'Unknown': 'N/A',
 };
 
 const engineLabels = {
+  xlr11pair: 'XLR11', xlr99: 'XLR99', x15thrusters: 'RCS',
   s5400: '11D33', nerva: 'NERVA', timberwind: 'TW',
   aggregata2: 'A2', aggregata3: 'A3/5', aggregata4: 'V-2',
   ccesrm: 'CCE', castor4axl: '4A-XL', r1e: 'R-1E', srba: 'SRB-A',
