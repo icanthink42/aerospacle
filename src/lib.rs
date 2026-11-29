@@ -326,6 +326,32 @@ mod tests {
     }
 }
 
+fn compare<'a>(engine: &'a Engine, answer: &Engine) -> Row<'a> {
+    Row {
+        id: engine.id,
+        name: engine.name,
+        clues: vec![
+            Clue::matching(engine.fuel, engine.fuel == answer.fuel),
+            Clue::matching(engine.oxidizer, engine.oxidizer == answer.oxidizer),
+            Clue::matching(engine.cycle, engine.cycle == answer.cycle),
+            Clue::matching(
+                engine.role,
+                engine
+                    .role
+                    .split(" / ")
+                    .any(|role| answer.role.split(" / ").any(|other| other == role)),
+            ),
+            Clue::matching(engine.maker, engine.maker == answer.maker),
+            Clue::matching(engine.country, engine.country == answer.country),
+            Clue::matching(
+                engine.vehicles.join(", "),
+                engine.vehicles.iter().any(|v| answer.vehicles.contains(v)),
+            ),
+            first_flight(engine.year, answer.year),
+        ],
+    }
+}
+
 async fn play(
     State(catalog): State<Arc<Catalog>>,
     Json(play): Json<Play>,
@@ -363,32 +389,10 @@ async fn play(
             ));
         }
         won = engine.id == answer.id;
-        rows.push(Row {
-            id: engine.id,
-            name: engine.name,
-            clues: vec![
-                Clue::matching(engine.fuel, engine.fuel == answer.fuel),
-                Clue::matching(engine.oxidizer, engine.oxidizer == answer.oxidizer),
-                Clue::matching(engine.cycle, engine.cycle == answer.cycle),
-                Clue::matching(
-                    engine.role,
-                    engine
-                        .role
-                        .split(" / ")
-                        .any(|role| answer.role.split(" / ").any(|other| other == role)),
-                ),
-                Clue::matching(engine.maker, engine.maker == answer.maker),
-                Clue::matching(engine.country, engine.country == answer.country),
-                Clue::matching(
-                    engine.vehicles.join(", "),
-                    engine.vehicles.iter().any(|v| answer.vehicles.contains(v)),
-                ),
-                first_flight(engine.year, answer.year),
-            ],
-        });
+        rows.push(compare(engine, answer));
     }
     let finished = won || rows.len() == MAX_GUESSES;
-    let result_image = won.then(|| {
+    let result_image = finished.then(|| {
         let (url, vehicle) = vehicles::search_photo(answer);
         serde_json::json!({ "url": url, "vehicle": vehicle })
     });
@@ -397,6 +401,7 @@ async fn play(
         "won": won,
         "finished": finished,
         "answer": finished.then_some(answer.name),
+        "answer_row": finished.then(|| compare(answer, answer)),
         "result_image": result_image,
     })))
 }

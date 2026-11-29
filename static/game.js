@@ -205,25 +205,27 @@ document.querySelector('#copy-result').addEventListener('click', async () => {
   }
 });
 
-function showWin(game) {
-  const winner = game.rows.at(-1);
+function showResult(game) {
+  const answer = game.answer_row;
   const title = endless ? `Aerospacle Endless #${round.number}` : `Aerospacle #${puzzle.number}`;
   document.querySelector('#win-number').textContent = title;
-  document.querySelector('#winning-engine').textContent = winner.name;
-  document.querySelector('#win-score').textContent =
-    `Solved in ${game.rows.length} of ${puzzle.max_guesses} guesses`;
+  document.querySelector('#winning-engine').textContent = answer.name;
+  winScreen.classList.toggle('lost', !game.won);
+  document.querySelector('#win-score').textContent = game.won
+    ? `Solved in ${game.rows.length} of ${puzzle.max_guesses} guesses`
+    : `Out of guesses · ${game.rows.length} of ${puzzle.max_guesses} used`;
 
   const photo = document.querySelector('#win-photo');
   photo.hidden = !game.result_image?.url;
   if (!photo.hidden) {
     const image = photo.querySelector('img');
     image.src = game.result_image.url;
-    image.alt = game.result_image.vehicle ? `Vehicle associated with ${winner.name}` : winner.name;
+    image.alt = game.result_image.vehicle ? `Vehicle associated with ${answer.name}` : answer.name;
   }
 
   const facts = document.querySelector('#win-facts');
   facts.replaceChildren();
-  winner.clues.forEach((clue, index) => {
+  answer.clues.forEach((clue, index) => {
     const label = document.createElement('dt');
     label.textContent = columns[index + 1].textContent;
     const value = document.createElement('dd');
@@ -233,7 +235,7 @@ function showWin(game) {
 
   const squares = { match: '🟩', miss: '⬛', higher: '🟨', lower: '🟨' };
   const grid = game.rows.map(row =>
-    (row === winner ? squares.match : squares.miss) + row.clues.map(clue => squares[clue.result]).join('')
+    (row.id === answer.id ? squares.match : squares.miss) + row.clues.map(clue => squares[clue.result]).join('')
   );
   shareText.value = [title, ...grid, '', 'https://aerospacle.neelema.net', '#Aerospacle'].join('\n');
   copyStatus.textContent = '';
@@ -286,12 +288,12 @@ function render(game, revealLatest = false) {
     }
   }
   status.textContent = game.finished
-    ? (game.won ? `Solved in ${game.rows.length}. ${game.answer}!` : `The engine was ${game.answer}.`)
+    ? (game.won ? `Solved in ${game.rows.length}. ${game.answer}!` : 'Out of guesses')
     : `${remaining} ${remaining === 1 ? 'guess' : 'guesses'} remaining`;
   input.disabled = submit.disabled = game.finished;
   for (const button of nextRoundButtons) button.hidden = !(endless && game.finished);
   renderCards();
-  if (game.won) showWin(game);
+  if (game.finished) showResult(game);
 }
 
 for (const button of nextRoundButtons) {

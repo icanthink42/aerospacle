@@ -162,6 +162,7 @@ input::placeholder { color: var(--muted); }
 #close-result { background: transparent; color: inherit; border: 0; font-size: 1.6rem; padding: .2rem .55rem; }
 #winning-engine { margin: .5rem 0 .2rem; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.1; }
 #win-score { color: #a8e4bc; }
+#win-screen.lost #win-score { color: #ffda96; }
 #win-photo { margin: 1rem 0; }
 #win-photo img { display: block; width: 100%; height: clamp(7rem, 22vh, 12rem); object-fit: contain; background: #101319; }
 #win-facts dt { color: var(--muted); }
