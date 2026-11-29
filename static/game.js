@@ -583,6 +583,29 @@ function saveProgress() {
   }
 }
 
+function startDailyCountdown() {
+  const counters = document.querySelectorAll('.reset-countdown');
+  const deadline = Date.now() + (puzzle.resets_at_ms - puzzle.server_time_ms);
+  function tick() {
+    const seconds = Math.ceil((deadline - Date.now()) / 1000);
+    if (seconds <= 0) {
+      location.reload();
+      return;
+    }
+    const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+    const clock = parts.map(part => String(part).padStart(2, '0')).join(':');
+    for (const counter of counters) {
+      counter.textContent = `Next puzzle in ${clock}`;
+      counter.hidden = false;
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) tick();
+  });
+}
+
 async function start() {
   document.querySelector(endless ? '#endless-mode' : '#daily-mode').setAttribute('aria-current', 'page');
   if (endless) {
@@ -592,7 +615,8 @@ async function start() {
     status.textContent = 'Loading puzzle…';
   }
   try {
-    puzzle = await request('/api/puzzle');
+    puzzle = await request('/api/puzzle', { cache: 'no-store' });
+    if (!endless) startDailyCountdown();
     const today = new Date(puzzle.day * 86_400_000);
     date.dateTime = today.toISOString().slice(0, 10);
     date.textContent = today.toLocaleDateString(undefined, {

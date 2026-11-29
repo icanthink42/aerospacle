@@ -13,6 +13,7 @@
     <header class="masthead">
       <h1>Aerospacle</h1>
       <time id="date"></time>
+      <p class="reset-countdown" role="timer" title="Resets at midnight Pacific time" hidden></p>
       <button id="open-help" type="button" aria-label="How to play" title="How to play" aria-haspopup="dialog" aria-controls="help-screen"><span aria-hidden="true">?</span></button>
     </header>
     <nav class="game-modes" aria-label="Game mode">
@@ -93,7 +94,7 @@
       <dt><span class="example-tile higher" aria-hidden="true">1966 <span class="clue-marker">↑</span></span>First flight</dt>
       <dd><strong>Follow the arrow.</strong> ↑ means look later than 1966. ↓ means look earlier. Unflown engines come after every year.</dd>
     </dl>
-    <p class="help-footer">A new Daily puzzle arrives at midnight UTC. Play Endless for a fresh engine after each round.</p>
+    <p class="help-footer">A new Daily puzzle arrives at midnight Pacific time. Play Endless for a fresh engine after each round.</p>
   </dialog>
   <dialog id="win-screen" aria-labelledby="winning-engine" aria-describedby="win-score">
     <header class="win-heading">
@@ -102,6 +103,7 @@
     </header>
     <h2 id="winning-engine"></h2>
     <p id="win-score"></p>
+    <p class="reset-countdown" role="timer" title="Resets at midnight Pacific time" hidden></p>
     <figure id="win-photo"><img alt=""></figure>
     <dl id="win-facts"></dl>
     <button type="button" id="copy-result">Copy result</button>

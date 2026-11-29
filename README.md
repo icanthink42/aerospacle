@@ -4,7 +4,7 @@ A daily rocket-engine guessing game built with Rust and Axum. Run `cargo run` an
 
 On Vercel, import this repository with the Other framework preset and default build settings. The Rust function in `api/game.rs` serves the same routes as the local server.
 
-You get six guesses per UTC day. Fuel, oxidizer, cycle, stage, manufacturer, country, and shared vehicle are match clues. Booster covers auxiliary boosters. First covers the main first or core stage. Second groups upper stages, including third and kick stages. Spacecraft covers onboard propulsion, landing, and escape. A stage clue matches when the engines share any group. First-flight year shows an arrow toward the answer. “Not flowned” sorts after every year and matches itself. Progress is stored in the browser.
+You get six guesses per daily puzzle. The puzzle changes at midnight Pacific time, and a countdown shows the time until the next one. Fuel, oxidizer, cycle, stage, manufacturer, country, and shared vehicle are match clues. Booster covers auxiliary boosters. First covers the main first or core stage. Second groups upper stages, including third and kick stages. Spacecraft covers onboard propulsion, landing, and escape. A stage clue matches when the engines share any group. First-flight year shows an arrow toward the answer. “Not flowned” sorts after every year and matches itself. Progress is stored in the browser.
 
 Select **Endless** for unlimited six-guess rounds. After each win or loss, select **Next engine** to continue. Endless cycles through the catalog in a shuffled order and saves your current round separately from the daily puzzle.
 

@@ -38,6 +38,8 @@ h2 { font-size: 1.125rem; font-weight: 680; }
 #open-help:hover, .help-close button:hover { background: #2a323e; }
 h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 750; letter-spacing: -.055em; line-height: 1; }
 time { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.reset-countdown { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+#win-screen .reset-countdown { margin-top: .25rem; }
 .game-modes { display: flex; justify-content: center; gap: 1.25rem; margin: -.5rem auto 1.25rem; }
 .game-modes a { padding: .35rem .15rem; color: var(--muted); text-decoration: none; }
 .game-modes a[aria-current] { color: inherit; border-bottom: 2px solid var(--accent); font-weight: 650; }

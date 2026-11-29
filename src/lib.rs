@@ -7,16 +7,13 @@ use axum::{
     response::Html,
     routing::{get, post},
 };
+use chrono::{DateTime, NaiveTime, Utc};
+use chrono_tz::{America::Los_Angeles, Tz};
 use serde::{Deserialize, Serialize};
-use std::{
-    cmp::Ordering,
-    collections::HashSet,
-    sync::Arc,
-    time::{SystemTime, UNIX_EPOCH},
-};
+use std::{cmp::Ordering, collections::HashSet, sync::Arc};
 
 const MAX_GUESSES: usize = 6;
-const FIRST_PUZZLE_DAY: u64 = 20_785; // November 28, 2026 UTC
+const FIRST_PUZZLE_DAY: u64 = 20_785; // November 28, 2026
 const ORIGINAL_ENGINE_COUNT: usize = 81;
 
 #[derive(Serialize)]
@@ -158,7 +155,7 @@ impl Catalog {
     fn answer(&self, day: u64) -> &Engine {
         // Choose a stable daily answer while varying neighboring engine types.
         let count = if day < 20_787 {
-            // Catalog expansion starts November 30, 2026 UTC.
+            // Catalog expansion starts November 30, 2026.
             ORIGINAL_ENGINE_COUNT
         } else {
             self.engines.len()
@@ -183,18 +180,25 @@ fn mix(value: u64) -> u64 {
     seed ^ (seed >> 31)
 }
 
-fn day() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .expect("system clock")
-        .as_secs()
-        / 86_400
+fn daily_window(now: DateTime<Utc>) -> (u64, DateTime<Tz>) {
+    let date = now.with_timezone(&Los_Angeles).date_naive();
+    let next_midnight = date
+        .succ_opt()
+        .expect("next calendar date")
+        .and_time(NaiveTime::MIN)
+        .and_local_timezone(Los_Angeles)
+        .single()
+        .expect("Pacific midnight");
+    (date.to_epoch_days() as u64, next_midnight)
 }
 
 async fn puzzle(State(catalog): State<Arc<Catalog>>) -> Json<serde_json::Value> {
-    let today = day();
+    let now = Utc::now();
+    let (today, next_midnight) = daily_window(now);
     Json(serde_json::json!({
         "day": today,
+        "server_time_ms": now.timestamp_millis(),
+        "resets_at_ms": next_midnight.timestamp_millis(),
         "number": today.saturating_sub(FIRST_PUZZLE_DAY) + 1,
         "max_guesses": MAX_GUESSES,
         "pool_size": catalog.engines.len(),
@@ -310,22 +314,6 @@ fn first_flight(guess: Option<u16>, answer: Option<u16>) -> Clue {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::first_flight;
-
-    #[test]
-    fn first_flight_sorts_unflown_after_every_year() {
-        assert_eq!(first_flight(Some(2025), None).result, "higher");
-        assert_eq!(first_flight(None, Some(2025)).result, "lower");
-        assert_eq!(first_flight(None, None).result, "match");
-        assert_eq!(first_flight(None, None).value, "Not flowned");
-        assert_eq!(first_flight(Some(2025), Some(2024)).result, "lower");
-        assert_eq!(first_flight(Some(2025), Some(2025)).result, "match");
-        assert_eq!(first_flight(Some(2025), Some(2026)).result, "higher");
-    }
-}
-
 fn compare<'a>(engine: &'a Engine, answer: &Engine) -> Row<'a> {
     Row {
         id: engine.id,
@@ -356,7 +344,7 @@ async fn play(
     State(catalog): State<Arc<Catalog>>,
     Json(play): Json<Play>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, &'static str)> {
-    let today = day();
+    let (today, _) = daily_window(Utc::now());
     let answer = match (play.day, play.endless) {
         (Some(requested), None) if requested == today => catalog.answer(today),
         (None, Some(round)) => catalog.endless_answer(round),
@@ -450,4 +438,43 @@ pub fn router() -> Router {
         .route("/api/search", get(search))
         .route("/api/play", post(play))
         .with_state(catalog)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{daily_window, first_flight};
+    use chrono::{DateTime, Duration, Utc};
+
+    #[test]
+    fn daily_puzzle_changes_at_pacific_midnight_across_dst() {
+        for (start, end) in [
+            ("2026-03-08T08:00:00Z", "2026-03-09T07:00:00Z"),
+            ("2026-11-01T07:00:00Z", "2026-11-02T08:00:00Z"),
+        ] {
+            let start: DateTime<Utc> = start.parse().unwrap();
+            let end: DateTime<Utc> = end.parse().unwrap();
+            let day = start.date_naive().to_epoch_days() as u64;
+            let last_moment = Duration::milliseconds(1);
+            let (previous, previous_reset) = daily_window(start - last_moment);
+            assert_eq!(previous, day - 1);
+            assert_eq!(previous_reset, start);
+            for now in [start, end - last_moment] {
+                let (current, reset) = daily_window(now);
+                assert_eq!(current, day);
+                assert_eq!(reset, end);
+            }
+            assert_eq!(daily_window(end).0, day + 1);
+        }
+    }
+
+    #[test]
+    fn first_flight_sorts_unflown_after_every_year() {
+        assert_eq!(first_flight(Some(2025), None).result, "higher");
+        assert_eq!(first_flight(None, Some(2025)).result, "lower");
+        assert_eq!(first_flight(None, None).result, "match");
+        assert_eq!(first_flight(None, None).value, "Not flowned");
+        assert_eq!(first_flight(Some(2025), Some(2024)).result, "lower");
+        assert_eq!(first_flight(Some(2025), Some(2025)).result, "match");
+        assert_eq!(first_flight(Some(2025), Some(2026)).result, "higher");
+    }
 }
