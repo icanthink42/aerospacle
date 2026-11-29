@@ -374,8 +374,7 @@ function card(title, detail, photo) {
 function groupCard(group) {
   const count = group.engines.length;
   const countLabel = `${count} ${count === 1 ? 'engine' : 'engines'}`;
-  const detail = [countLabel, group.photo_caption].filter(Boolean).join(' · ');
-  const button = card(group.name, detail, group.photo);
+  const button = card(group.name, countLabel, group.photo);
   button.addEventListener('click', () => {
     selectedGroup = group;
     enginePage = 0;
@@ -457,7 +456,6 @@ function groupByField(engines, field) {
     group.engines.sort((a, b) => a.name.localeCompare(b.name));
     const cover = group.engines.find(engine => engine.photo) ?? group.engines[0];
     group.photo = cover.photo ?? cover.vehiclePhoto;
-    group.photo_caption = cover.photo ? cover.name : cover.vehicleCaption;
   }
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -474,7 +472,6 @@ async function loadVehicles() {
           ...engine,
           context: null,
           vehiclePhoto: vehicle.photo,
-          vehicleCaption: vehicle.photo_caption ?? vehicle.name,
         });
       }
     }
