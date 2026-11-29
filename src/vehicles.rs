@@ -157,6 +157,7 @@ pub async fn list(State(catalog): State<Arc<Catalog>>) -> Json<Vec<VehicleCard>>
 
 static VEHICLE_PHOTOS: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/static/vehicles");
 static ENGINE_PHOTOS: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/static/engines");
+static STAGE_PHOTOS: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/static/stages");
 
 impl Vehicle {
     fn matches(&self, engine: &Engine) -> impl Iterator<Item = &'static str> {
@@ -203,6 +204,10 @@ pub async fn photo(Path(id): Path<String>) -> Result<PhotoResponse, StatusCode> 
 
 pub async fn engine_photo(Path(id): Path<String>) -> Result<PhotoResponse, StatusCode> {
     serve_photo(&ENGINE_PHOTOS, &id)
+}
+
+pub async fn stage_photo(Path(id): Path<String>) -> Result<PhotoResponse, StatusCode> {
+    serve_photo(&STAGE_PHOTOS, &id)
 }
 
 #[cfg(test)]

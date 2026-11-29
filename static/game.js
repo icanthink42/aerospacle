@@ -454,8 +454,12 @@ function groupByField(engines, field) {
   }
   for (const group of groups.values()) {
     group.engines.sort((a, b) => a.name.localeCompare(b.name));
-    const cover = group.engines.find(engine => engine.photo) ?? group.engines[0];
-    group.photo = cover.photo ?? cover.vehiclePhoto;
+    if (field === 'role') {
+      group.photo = `/stages/${group.name.toLowerCase()}`;
+    } else {
+      const cover = group.engines.find(engine => engine.photo) ?? group.engines[0];
+      group.photo = cover.photo ?? cover.vehiclePhoto;
+    }
   }
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

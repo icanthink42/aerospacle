@@ -435,6 +435,7 @@ pub fn router() -> Router {
         .route("/api/vehicles", get(vehicles::list))
         .route("/vehicles/{id}", get(vehicles::photo))
         .route("/engines/{id}", get(vehicles::engine_photo))
+        .route("/stages/{id}", get(vehicles::stage_photo))
         .route("/api/search", get(search))
         .route("/api/play", post(play))
         .with_state(catalog)
