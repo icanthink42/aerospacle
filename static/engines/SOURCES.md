@@ -77,3 +77,4 @@
 - [RD0110R · KBKhA](https://kbkha.ru/images/engines/23_zhrd_14d24.jpg)
 - [A2 motor cutaway model by Walther Zarges · Smithsonian National Air and Space Museum, A19731634000](https://airandspace.si.edu/collection-objects/model-rocket-motor-liquid-fuel-2-cutaway/nasm_A19731634000)
 - [V-2 combustion chamber · Smithsonian National Air and Space Museum, A19601992000](https://airandspace.si.edu/collection-objects/combustion-chamber-rocket-motor-liquid-fuel-v-2/nasm_A19601992000)
+- [RD-0120 at the Tsiolkovsky museum, Kaluga](https://commons.wikimedia.org/wiki/File:RD-0120_in_Kaluga_2.jpg) · Stolbovsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · resized and converted to WebP

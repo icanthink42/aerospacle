@@ -92,6 +92,7 @@ const VEHICLES: &[Vehicle] = &[
         "Aggregat A5"
     ),
     vehicle!("aggregat-a4", "Aggregat A4 (V-2)"),
+    vehicle!("energia", "Energia"),
 ];
 
 #[derive(Serialize)]

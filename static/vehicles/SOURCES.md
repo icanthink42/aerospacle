@@ -54,3 +54,4 @@ Launch vehicle photos sourced via the Launch Library catalog.
 - [Eutelsat 172B · Airbus Defence and Space via ESA](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2017/10/eutelsat-172b/17208210-1-eng-GB/Eutelsat-172B_pillars.jpg)
 - [Aggregat A2 replica at Kummersdorf and historical photograph of the A3 on test stand 4 · Raketenflugplatz Berlin, Kummersdorf museum photo essay](https://raketenflugplatz-berlin.de/kumm.htm)
 - [Aggregat A4 (V-2), center of the museum display · Smithsonian National Air and Space Museum, A19600342000](https://airandspace.si.edu/collection-objects/missile-surface-surface-v-2-4/nasm_A19600342000)
+- [Energia–Buran exhibition model](https://commons.wikimedia.org/wiki/File:Energia_buran.jpg) · HPH, edited by Bricktop · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · resized, padded, and converted to WebP under the same license

@@ -8,7 +8,7 @@ You get six guesses per daily puzzle. The puzzle changes at midnight Pacific tim
 
 Select **Endless** for unlimited six-guess rounds. After each win or loss, select **Next engine** to continue. Endless cycles through the catalog in a shuffled order and saves your current round separately from the daily puzzle.
 
-The [starter catalog](data/engines.tsv) contains 94 engines and thrusters, covering boosters, upper stages, spacecraft, and ground demonstrators. Entries may represent engine families. Years refer to the earliest launch carrying the listed family.
+The [starter catalog](data/engines.tsv) contains 95 engines and thrusters, covering boosters, upper stages, spacecraft, and ground demonstrators. Entries may represent engine families. Years refer to the earliest launch carrying the listed family.
 
 Search ignores punctuation, spacing, and case. Longer aliases allow small typos when the closest match is unique. Shared vehicle names appear as multiple choices. Suggestions show the alias that matched your query.
 
@@ -35,3 +35,5 @@ Eutelsat 172B flew the SPT-140D in 2017. DART carried MR-103G thrusters alongsid
 Molniya includes the RD-0107 third-stage engine, Soyuz-2.1v includes its RD-0110R steering engine, and Angara includes the RD-0124 upper-stage family. [KBKhA engine history](https://kbkha.ru/en/o-kompanii/istoriya/) · [ILS Angara 1.2 brochure](https://www.ilslaunch.com/wp-content/uploads/pdf/Angara12-Brochure.pdf)
 
 The Aggregat entries cover three engines developed under Nazi Germany. Walther Zarges built the A2 motor flown by Max and Moritz in 1934. The A3 first flew in 1937 and the A5 reused its engine. The A4, later called the V-2, first flew in 1942. For the A3/A5 and A4, the maker clue credits the development program, German Army Ordnance (Heereswaffenamt). Concentration camp prisoners were forced to build V-2s at Mittelwerk. [Smithsonian A2 motor record](https://airandspace.si.edu/collection-objects/model-rocket-motor-liquid-fuel-2-cutaway/nasm_A19731634000) · [Kummersdorf museum chronology](https://www.militaermuseum-kummersdorf.de/Zeittafel) · [Smithsonian A3/A5 oral history](https://www.si.edu/media/NASM/NASM-NASM_AudioIt-000003189DOCS-000001.pdf) · [Peenemünde museum chronology](https://museum-peenemuende.de/zeitreise/chronik/)
+
+Energia’s RD-0120 first flew in 1987. The game groups the core under **First**. “Energia second stage” also finds the engine using the launcher’s own stage numbering. [KBKhA RD-0120 overview](https://kbkha.ru/deyatel-nost/raketnye-dvigateli-dlya-kosmicheskoy-otrasli/raketnye-dvigateli-ao-kbha/rd0120/)
