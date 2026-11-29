@@ -105,7 +105,7 @@ const engineLabels = {
   s5400: '11D33',
   aggregata2: 'A2', aggregata3: 'A3/5', aggregata4: 'V-2',
   ccesrm: 'CCE', castor4axl: '4A-XL', r1e: 'R-1E', srba: 'SRB-A',
-  rd0107: '0107', rd0110r: '0110R', rd0120: '0120',
+  rd0107: '0107', rd0110r: '0110R', rd0120: '0120', rd0146: '0146',
   merlinsl: 'MSL', merlinvac: 'MVAC', vulcain2: 'VUL-2', vulcain21: 'V2.1',
   aj1040: 'OMS', shuttlercs: 'RCS', slsbooster: 'SLS-B', gem63xl: '63XL',
   viking4: 'VIK4', viking5: 'VIK5', viking6: 'VIK6', castor30: 'C30',
