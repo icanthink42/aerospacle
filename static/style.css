@@ -202,9 +202,6 @@ td.higher, td.lower { background: #604621; }
 }
 .country-flags { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .18rem; }
 .country-flags img { width: 1.15rem; height: .86rem; object-fit: cover; border-radius: .075rem; }
-details { max-width: 43rem; margin: 1rem auto 0; text-align: center; color: var(--muted); font-size: .875rem; }
-details p { margin-top: .5rem; line-height: 1.5; }
-summary { cursor: pointer; }
 
 @media (max-width: 36rem) {
   main { width: calc(100% - 1.25rem); padding-top: 1.4rem; }
