@@ -13,6 +13,7 @@
     <header class="masthead">
       <h1>Aerospacle</h1>
       <time id="date"></time>
+      <button id="open-help" type="button" aria-label="How to play" title="How to play" aria-haspopup="dialog" aria-controls="help-screen"><span aria-hidden="true">?</span></button>
     </header>
     <nav class="game-modes" aria-label="Game mode">
       <a href="/" id="daily-mode">Daily</a>
@@ -73,6 +74,27 @@
       </section>
     </section>
   </main>
+  <dialog id="help-screen" aria-labelledby="help-title">
+    <form method="dialog" class="help-close">
+      <button type="submit" aria-label="Close instructions">×</button>
+    </form>
+    <h2 id="help-title" tabindex="-1" autofocus>How to play</h2>
+    <p class="help-intro">Guess the mystery rocket engine in six tries.</p>
+    <ul class="help-rules">
+      <li>Search by engine name or nickname, or browse by vehicle, stage, or maker. Select an engine and press <strong>Guess</strong>.</li>
+      <li>Each row compares your engine with the mystery engine. Hover or tap a tile to read its full clue.</li>
+    </ul>
+    <h3>Example guess <span>J-2</span></h3>
+    <dl class="help-examples">
+      <dt><span class="example-tile match" aria-hidden="true">H₂ <span class="clue-marker">✓</span></span>Fuel</dt>
+      <dd><strong>Green means a match.</strong> Both engines use hydrogen.</dd>
+      <dt><span class="example-tile miss" aria-hidden="true">GG <span class="clue-marker">×</span></span>Cycle</dt>
+      <dd><strong>Gray means a miss.</strong> The J-2 uses a gas-generator cycle. The mystery engine uses another cycle.</dd>
+      <dt><span class="example-tile higher" aria-hidden="true">1966 <span class="clue-marker">↑</span></span>First flight</dt>
+      <dd><strong>Follow the arrow.</strong> ↑ means look later than 1966. ↓ means look earlier. Unflown engines come after every year.</dd>
+    </dl>
+    <p class="help-footer">A new Daily puzzle arrives at midnight UTC. Play Endless for a fresh engine after each round.</p>
+  </dialog>
   <dialog id="win-screen" aria-labelledby="winning-engine" aria-describedby="win-score">
     <header class="win-heading">
       <span id="win-number"></span>

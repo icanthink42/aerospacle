@@ -190,8 +190,25 @@ function clueValue(clue, format) {
 }
 
 const winScreen = document.querySelector('#win-screen');
+const helpScreen = document.querySelector('#help-screen');
+const helpButton = document.querySelector('#open-help');
+const helpSeenKey = 'aerospacle-help-seen';
 const shareText = document.querySelector('#share-text');
 const copyStatus = document.querySelector('#copy-status');
+
+function openHelp() {
+  helpScreen.showModal();
+  try {
+    localStorage.setItem(helpSeenKey, '1');
+  } catch {
+    // The dialog also works without persistent storage.
+  }
+}
+
+helpButton.addEventListener('click', openHelp);
+helpScreen.addEventListener('close', () => {
+  if (!winScreen.open) helpButton.focus({ preventScroll: true });
+});
 
 document.querySelector('#close-result').addEventListener('click', () => winScreen.close());
 winScreen.addEventListener('close', () => {
@@ -244,6 +261,7 @@ function showResult(game) {
   shareText.value = [title, ...grid, '', 'https://aerospacle.neelema.net', '#Aerospacle'].join('\n');
   copyStatus.textContent = '';
   shareText.hidden = true;
+  if (helpScreen.open) helpScreen.close();
   winScreen.showModal();
 }
 
@@ -610,6 +628,11 @@ async function start() {
       }
     }
     render(await play(history));
+    try {
+      if (!localStorage.getItem(helpSeenKey) && !helpScreen.open) openHelp();
+    } catch {
+      // Players can still open help from the header if storage is blocked.
+    }
   } catch {
     status.textContent = 'Could not load the puzzle. Reload to try again.';
   }
