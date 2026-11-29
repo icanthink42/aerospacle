@@ -219,7 +219,6 @@ function showWin(game) {
     const image = photo.querySelector('img');
     image.src = game.result_image.url;
     image.alt = game.result_image.vehicle ? `Vehicle associated with ${winner.name}` : winner.name;
-    photo.querySelector('figcaption').hidden = !game.result_image.vehicle;
   }
 
   const facts = document.querySelector('#win-facts');
@@ -370,7 +369,6 @@ function engineCard(engine) {
     engine.context,
     engine.unflown ? 'Not flowned' : null,
     alreadyGuessed ? 'Already guessed' : null,
-    engine.photo ? null : `Vehicle image · ${engine.vehicleCaption ?? selectedGroup.photo_caption ?? selectedGroup.name}`,
   ].filter(Boolean).join(' · ');
   const button = card(engine.name, detail, engine.photo ?? engine.vehiclePhoto ?? selectedGroup.photo);
   if (engine.photo) button.classList.add('engine-card');
@@ -491,7 +489,6 @@ input.addEventListener('input', async () => {
       kind.textContent = [
         match.role,
         match.unflown ? 'Not flowned' : null,
-        match.contextual_photo ? 'Vehicle image' : null,
       ].filter(Boolean).join(' · ');
       if (match.photo) {
         const image = document.createElement('img');

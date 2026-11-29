@@ -164,8 +164,7 @@ input::placeholder { color: var(--muted); }
 #win-score { color: #a8e4bc; }
 #win-photo { margin: 1rem 0; }
 #win-photo img { display: block; width: 100%; height: clamp(7rem, 22vh, 12rem); object-fit: contain; background: #101319; }
-#win-photo figcaption, #win-facts dt { color: var(--muted); }
-#win-photo figcaption { margin-top: .2rem; font-size: .8rem; }
+#win-facts dt { color: var(--muted); }
 #win-facts { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: .9rem; }
 #win-facts dd { margin: 0; }
 #copy-result, #win-screen .next-round { width: 100%; }
