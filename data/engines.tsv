@@ -1,0 +1,92 @@
+# ID | Name | Fuel | Oxidizer | Cycle | Stage | Manufacturer | Country | Vehicles | First flight | Aliases (semicolon-separated)
+f1|Rocketdyne F-1|Kerosene|Liquid oxygen|Gas-generator|First|Rocketdyne|United States|Saturn V|1967|F1;F-1 rocket engine;Saturn V first stage;Saturn V 1st stage;Saturn 5 first stage;Saturn V booster;S-IC;Apollo Moon rocket first stage
+j2|Rocketdyne J-2|Hydrogen|Liquid oxygen|Gas-generator|Second|Rocketdyne|United States|Saturn IB;Saturn V|1966|J2;Saturn V upper stage;Saturn V second stage;Saturn V third stage;Saturn IB upper stage;S-II;S-IVB
+rs25|Rocketdyne RS-25|Hydrogen|Liquid oxygen|Fuel-rich staged combustion|First|Rocketdyne|United States|Space Shuttle;Space Launch System|1981|RS25;SSME;Shuttle main engine;Space Shuttle main engine;Space Shuttle orbiter engine;SLS core stage engine
+rs68|Rocketdyne RS-68|Hydrogen|Liquid oxygen|Gas-generator|Booster / First|Rocketdyne|United States|Delta IV|2002|RS68;Delta IV main engine;Delta 4 engine;Common Booster Core engine
+rd180|RD-180|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|First|NPO Energomash|Russia|Atlas III;Atlas V|2000|RD180;Atlas V engine;Atlas 5 engine;Atlas III engine
+rl10|Pratt & Whitney RL10|Hydrogen|Liquid oxygen|Expander|Second|Pratt & Whitney|United States|Atlas-Centaur;Atlas III;Saturn I;Atlas V;Delta IV;Space Launch System;Vulcan Centaur|1962|RL-10;Centaur engine;SLS upper stage engine;ICPS engine;Vulcan upper stage engine;Saturn I upper stage
+merlinsl|SpaceX Merlin|Kerosene|Liquid oxygen|Gas-generator|Booster / First|SpaceX|United States|Falcon 1;Falcon 9;Falcon Heavy|2006|Merlin;Merlin sea level;Merlin 1D;Falcon 9 first stage;Falcon 9 booster engine;Falcon 1 first stage;Falcon Heavy booster engine
+merlinvac|SpaceX Merlin Vacuum|Kerosene|Liquid oxygen|Gas-generator|Second|SpaceX|United States|Falcon 9;Falcon Heavy|2010|Merlin Vac;MVac;Falcon 9 upper stage engine;Falcon 9 second stage;Falcon Heavy upper stage
+vulcain|Vulcain 1|Hydrogen|Liquid oxygen|Gas-generator|First|Snecma|France|Ariane 5|1996|Vulcain;Ariane 5 main engine;Ariane 5 core stage engine
+vulcain2|Vulcain 2|Hydrogen|Liquid oxygen|Gas-generator|First|Snecma|France|Ariane 5|2002|Vulcain II;Ariane 5 ECA main engine;Ariane 5 ECA core stage
+hm7b|HM7B|Hydrogen|Liquid oxygen|Gas-generator|Second|Snecma|France|Ariane 3;Ariane 4;Ariane 5|1984|HM-7B;Ariane 4 upper stage;Ariane 5 ECA upper stage
+nk33|Kuznetsov NK-33|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|First|Kuznetsov|Soviet Union|Antares 100;Soyuz-2.1v|2013|NK33;AJ26;AJ-26;Antares 100 engine;Soyuz 2.1v first stage
+rd107|RD-107|Kerosene|Liquid oxygen|Gas-generator|Booster|OKB-456|Soviet Union|R-7;Sputnik;Vostok;Soyuz;Molniya|1957|RD107;Soyuz booster engine;Sputnik booster engine;R-7 booster engine
+aj10|Apollo AJ10-137|Aerozine 50|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Aerojet|United States|Apollo Service Module|1966|AJ10-137;AJ-10-137;Apollo service module engine;Apollo SPS;Service Propulsion System
+lmde|Apollo Lunar Module Descent Engine|Aerozine 50|Dinitrogen tetroxide|Pressure-fed|Spacecraft|TRW|United States|Apollo Lunar Module|1968|LMDE;DPS;Lunar Module Descent Propulsion System;Apollo lunar lander descent engine;Apollo 11 descent engine
+lmae|Apollo Lunar Module Ascent Engine|Aerozine 50|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Bell Aerosystems|United States|Apollo Lunar Module|1968|LMAE;APS;Lunar Module Ascent Propulsion System;Apollo lunar lander ascent engine;Apollo 11 ascent engine
+rsrm|Space Shuttle Reusable Solid Rocket Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|Thiokol|United States|Space Shuttle|1981|RSRM;Space Shuttle SRB;Shuttle solid rocket booster;Shuttle booster motor
+aj1040|Space Shuttle OMS Engine|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Aerojet|United States|Space Shuttle|1981|AJ10-190;AJ-10-190;Shuttle OMS;Shuttle orbital maneuvering engine
+shuttlercs|Space Shuttle Primary RCS Thruster|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Marquardt|United States|Space Shuttle|1981|Marquardt R-40A;R40A;Shuttle RCS;Orbiter reaction control thruster
+slsbooster|SLS Five-Segment Solid Rocket Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|Northrop Grumman|United States|Space Launch System|2022|SLS SRB;Artemis solid booster;Artemis booster motor
+gem60|GEM 60|Aluminum|Ammonium perchlorate|Solid motor|Booster|Alliant Techsystems|United States|Delta IV|2002|GEM-60;Delta IV strap-on booster
+aj60a|AJ-60A|Aluminum|Ammonium perchlorate|Solid motor|Booster|Aerojet|United States|Atlas V|2003|AJ60A;Atlas V Aerojet booster;Atlas V solid rocket booster
+gem63|GEM 63|Aluminum|Ammonium perchlorate|Solid motor|Booster|Northrop Grumman|United States|Atlas V|2020|GEM-63;Atlas V GEM booster
+gem63xl|GEM 63XL|Aluminum|Ammonium perchlorate|Solid motor|Booster|Northrop Grumman|United States|Vulcan Centaur|2024|GEM-63XL;Vulcan solid booster
+h1|Rocketdyne H-1|Kerosene|Liquid oxygen|Gas-generator|First|Rocketdyne|United States|Saturn I;Saturn IB|1961|H1;Saturn I first stage;Saturn IB first stage;S-IB engine
+lr89|Rocketdyne LR89|Kerosene|Liquid oxygen|Gas-generator|Booster|Rocketdyne|United States|Atlas-Centaur|1957|LR-89;Atlas booster engine
+lr105|Rocketdyne LR105|Kerosene|Liquid oxygen|Gas-generator|First|Rocketdyne|United States|Atlas-Centaur|1957|LR-105;Atlas sustainer
+kestrel|SpaceX Kestrel|Kerosene|Liquid oxygen|Pressure-fed|Second|SpaceX|United States|Falcon 1|2006|Falcon 1 upper stage;Falcon 1 second stage engine
+viking5|Viking 5C|UH 25|Dinitrogen tetroxide|Gas-generator|First|Snecma|France|Ariane 3;Ariane 4|1984|Viking 5;Ariane 4 first stage engine;Ariane 3 core engine
+viking4|Viking 4B|UH 25|Dinitrogen tetroxide|Gas-generator|Second|Snecma|France|Ariane 3;Ariane 4|1984|Viking 4;Ariane 4 second stage engine
+viking6|Viking 6|UH 25|Dinitrogen tetroxide|Gas-generator|Booster|Snecma|France|Ariane 4|1988|Ariane 4 liquid booster engine;Ariane 44L booster
+pap|Ariane PAP Solid Booster Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|Aérospatiale|France|Ariane 3;Ariane 4|1984|PAP;Ariane 3 solid booster;Ariane 4 solid booster
+p230|Ariane 5 MPS Solid Motor|Aluminum|Ammonium perchlorate|Solid motor|Booster|Europropulsion|France|Ariane 5|1996|P230;P241;Ariane 5 solid booster;EAP motor
+aestus|Aestus|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Second|Airbus Defence and Space|Germany|Ariane 5|1997|Ariane 5 EPS engine;Ariane 5 ES upper stage
+castor30|Castor 30|Aluminum|Ammonium perchlorate|Solid motor|Second|ATK|United States|Antares 100;Antares 230|2013|CASTOR 30A;CASTOR 30B;CASTOR 30XL;Antares upper stage
+rd108|RD-108|Kerosene|Liquid oxygen|Gas-generator|First|OKB-456|Soviet Union|R-7;Sputnik;Vostok;Soyuz;Molniya|1957|RD108;Soyuz core engine;Sputnik core engine
+rd0110|RD-0110|Kerosene|Liquid oxygen|Gas-generator|Second|KBKhA|Soviet Union|Soyuz|1965|RD0110;Soyuz third stage;Soyuz Block I engine
+rd0109|RD-0109|Kerosene|Liquid oxygen|Gas-generator|Second|KBKhA|Soviet Union|Vostok|1960|RD0109;Vostok upper stage engine
+rd0124|RD-0124|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|Second|KBKhA|Russia|Soyuz;Soyuz-2.1v;Angara|2006|RD0124;RD-0124A;Angara second stage;Soyuz 2.1b upper stage
+s5400|S1.5400|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|Second|OKB-1|Soviet Union|Molniya|1960|11D33;S5.400;Molniya Block L engine
+apolloquad|Marquardt R-4D|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Marquardt|United States|Apollo Service Module;Cassini|1966|Apollo Service Module RCS Thruster;Cassini main engine;R-4D;R4D;Apollo service module RCS
+apollovernier|Apollo Lunar Module RCS Thruster|Aerozine 50|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Marquardt|United States|Apollo Lunar Module|1968|Apollo LM RCS;Lunar Module reaction control engine
+rutherford|Rocket Lab Rutherford|Kerosene|Liquid oxygen|Electric pump-fed|First|Rocket Lab|United States / New Zealand|Electron|2017|Electron first stage engine;Electron booster engine
+rutherfordvac|Rocket Lab Rutherford Vacuum|Kerosene|Liquid oxygen|Electric pump-fed|Second|Rocket Lab|United States / New Zealand|Electron|2017|Vacuum Rutherford;Electron second stage engine;Electron upper stage engine
+curie|Rocket Lab Curie|Proprietary|Proprietary|Chemical|Second|Rocket Lab|United States / New Zealand|Electron|2018|Electron kick stage engine;Curie kick stage
+hypercurie|Rocket Lab HyperCurie|Proprietary|Proprietary|Chemical|Spacecraft|Rocket Lab|United States / New Zealand|Photon|2022|Hyper Curie;Lunar Photon engine;CAPSTONE kick stage engine
+archimedes|Rocket Lab Archimedes|Methane|Liquid oxygen|Oxygen-rich staged combustion|First|Rocket Lab|United States / New Zealand|Neutron||Neutron first stage engine;Neutron booster engine
+archimedesvac|Rocket Lab Archimedes Vacuum|Methane|Liquid oxygen|Oxygen-rich staged combustion|Second|Rocket Lab|United States / New Zealand|Neutron||Neutron upper stage engine;Vacuum Archimedes
+be3pm|Blue Origin BE-3PM|Hydrogen|Liquid oxygen|Tap-off|First|Blue Origin|United States|New Shepard|2015|BE-3;BE3PM;New Shepard engine
+be3u|Blue Origin BE-3U|Hydrogen|Liquid oxygen|Expander|Second|Blue Origin|United States|New Glenn|2025|BE3U;New Glenn upper stage;New Glenn second stage engine
+be4|Blue Origin BE-4|Methane|Liquid oxygen|Oxygen-rich staged combustion|First|Blue Origin|United States|New Glenn;Vulcan Centaur|2024|BE4;New Glenn booster engine;Vulcan first stage engine
+be7|Blue Origin BE-7|Hydrogen|Liquid oxygen|Dual expander|Spacecraft|Blue Origin|United States|Blue Moon||BE7;Blue Moon lander engine
+raptor|SpaceX Raptor|Methane|Liquid oxygen|Full-flow staged combustion|First / Second|SpaceX|United States|Starship|2019|Starhopper engine;Super Heavy engine;Starship sea level engine
+raptorvac|SpaceX Raptor Vacuum|Methane|Liquid oxygen|Full-flow staged combustion|Second|SpaceX|United States|Starship|2023|RVac;Starship vacuum engine;Raptor Vac
+draco|SpaceX Draco|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|SpaceX|United States|Dragon|2010|Dragon maneuvering thruster;Dragon orbital engine
+superdraco|SpaceX SuperDraco|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|SpaceX|United States|Dragon|2015|Crew Dragon abort engine;Dragon launch escape thruster
+starlinkkrypton|Starlink Krypton Hall Thruster|Krypton|None|Hall effect|Spacecraft|SpaceX|United States|Starlink|2019|Starlink v1 thruster;Starlink krypton engine
+starlinkargon|Starlink Argon Hall Thruster|Argon|None|Hall effect|Spacecraft|SpaceX|United States|Starlink|2023|Starlink V2 Mini thruster;Starlink argon engine
+vasimr|Ad Astra VASIMR VX-200SS|Argon|None|RF plasma|Spacecraft|Ad Astra Rocket Company|United States|Ad Astra ground demonstrators||VX200SS;VX-200;VASIMR;Variable Specific Impulse Magnetoplasma Rocket;Ad Astra plasma engine
+nstar|NASA NSTAR|Xenon|None|Gridded ion|Spacecraft|NASA / Hughes|United States|Deep Space 1;Dawn|1998|Dawn ion engine;Deep Space One thruster
+nextc|NASA NEXT-C|Xenon|None|Gridded ion|Spacecraft|NASA / Aerojet Rocketdyne|United States|DART|2021|NEXT C;NASA Evolutionary Xenon Thruster;DART ion engine
+spt140|Fakel SPT-140|Xenon|None|Hall effect|Spacecraft|OKB Fakel|Russia|Psyche;Eutelsat 172B|2017|SPT140;SPT-140D;Eutelsat 172B thruster;Commercial satellites;Psyche Hall thruster;Psyche ion engine
+t6|QinetiQ T6 Ion Thruster|Xenon|None|Gridded ion|Spacecraft|QinetiQ|United Kingdom|BepiColombo|2018|BepiColombo ion engine;T6 thruster
+vulcain21|Vulcain 2.1|Hydrogen|Liquid oxygen|Gas-generator|First|ArianeGroup|France|Ariane 6|2024|Ariane 6 core engine;Ariane 6 main engine
+vinci|Vinci|Hydrogen|Liquid oxygen|Expander|Second|ArianeGroup|France|Ariane 6|2024|Ariane 6 upper stage engine;Ariane 6 second stage
+p120c|P120C|Aluminum|Ammonium perchlorate|Solid motor|Booster / First|Europropulsion|France / Italy|Ariane 6;Vega-C|2022|Ariane 6 solid booster;Vega C first stage
+aeon1|Relativity Space Aeon 1|Methane|Liquid oxygen|Gas-generator|First|Relativity Space|United States|Terran 1|2023|Terran 1 first stage engine
+aeonvac|Relativity Space Aeon Vacuum|Methane|Liquid oxygen|Gas-generator|Second|Relativity Space|United States|Terran 1|2023|Terran 1 upper stage engine;Aeon Vac
+le9|Mitsubishi LE-9|Hydrogen|Liquid oxygen|Expander bleed|First|Mitsubishi Heavy Industries|Japan|H3|2023|LE9;H3 first stage engine
+le5b|Mitsubishi LE-5B|Hydrogen|Liquid oxygen|Expander bleed|Second|Mitsubishi Heavy Industries|Japan|H-IIA;H-IIB;H3|2001|LE5B;H3 upper stage engine;H2A second stage
+srb3|Japan SRB-3|Aluminum|Ammonium perchlorate|Solid motor|Booster|IHI Aerospace|Japan|H3|2023|SRB3;H3 solid booster
+yf100|YF-100|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|Booster / First|AALPT|China|Long March 5;Long March 6;Long March 7;Long March 8|2015|YF100;Long March 5 booster engine
+yf77|YF-77|Hydrogen|Liquid oxygen|Gas-generator|First|AALPT|China|Long March 5|2016|YF77;Long March 5 core engine
+yf75d|YF-75D|Hydrogen|Liquid oxygen|Expander|Second|AALPT|China|Long March 5|2016|YF75D;Long March 5 upper stage engine
+s592|Fregat S5.92|UDMH|Dinitrogen tetroxide|Pressure-fed|Second|KB Khimmash|Russia|Soyuz|2000|Fregat engine;Fregat upper stage;S5.92 rocket engine
+rd191|RD-191|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|Booster / First|NPO Energomash|Russia|Angara|2014|RD191;Angara first stage engine
+rd181|RD-181|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|First|NPO Energomash|Russia|Antares 230|2016|RD181;Antares 230 engine
+mr103|Aerojet Rocketdyne MR-103|Hydrazine|None|Monopropellant|Spacecraft|Aerojet Rocketdyne|United States|Voyager;Cassini;Dawn;DART|1977|MR103;MR-103G;DART hydrazine thruster;Voyager attitude control thruster;Cassini attitude control thruster
+zefiro40|Zefiro 40|Aluminum|Ammonium perchlorate|Solid motor|Second|Avio|Italy|Vega-C|2022|Z40;Vega C second stage engine
+zefiro9|Zefiro 9|Aluminum|Ammonium perchlorate|Solid motor|Second|Avio|Italy|Vega-C|2012|Z9;Vega C third stage engine
+rd843|RD-843|UDMH|Dinitrogen tetroxide|Pressure-fed|Second|Yuzhnoye|Ukraine|Vega-C|2012|RD843;Vega C AVUM engine;AVUM plus engine
+r1e|Space Shuttle Vernier RCS Thruster|Monomethylhydrazine|Dinitrogen tetroxide|Pressure-fed|Spacecraft|Marquardt|United States|Space Shuttle|1981|R-1E;Marquardt R-1E;Shuttle vernier;Space Shuttle vernier engine;Orbiter vernier thruster
+ccesrm|New Shepard Crew Capsule Escape Motor|HTPB|Unknown|Solid motor|Spacecraft|Aerojet|United States|New Shepard|2012|CCE SRM;New Shepard escape motor;New Shepard abort motor;New Shepard capsule engine;Aerojet pusher escape motor
+le7a|Mitsubishi LE-7A|Hydrogen|Liquid oxygen|Fuel-rich staged combustion|First|Mitsubishi Heavy Industries|Japan|H-IIA;H-IIB|2001|LE7A;H-IIA first stage;H-IIB first stage;H2A core engine;H2B core engine
+srba|Japan SRB-A|Aluminum|Ammonium perchlorate|Solid motor|Booster|IHI Aerospace|Japan|H-IIA;H-IIB|2001|SRB-A2;SRB-A3;H-IIA main solid booster;H-IIB solid booster
+castor4axl|Castor IVA-XL|Aluminum|Ammonium perchlorate|Solid motor|Booster|Thiokol|United States|H-IIA|2002|Castor 4A XL;Castor IV A XL;H-IIA SSB;H-IIA solid strap-on booster
+yf115|YF-115|Kerosene|Liquid oxygen|Oxygen-rich staged combustion|Second|AALPT|China|Long March 6;Long March 7|2015|YF115;CZ-6 second stage;CZ-7 second stage;Long March 6 second stage;Long March 7 upper stage
+yf50e|YF-50E|UDMH|Dinitrogen tetroxide|Chemical|Second|CASC|China|Long March 6|2015|YF50E;CZ-6 third stage;Long March 6 third stage;Long March 6 final stage
+yf75|YF-75|Hydrogen|Liquid oxygen|Gas-generator|Second|AALPT|China|Long March 8|1994|YF75;CZ-8 second stage;Long March 8 upper stage;Long March 8 second stage
+rd0107|RD-0107|Kerosene|Liquid oxygen|Gas-generator|Second|KBKhA|Soviet Union|Molniya|1960|RD0107;Molniya third stage;Molniya Block I engine
+rd0110r|RD-0110R|Kerosene|Liquid oxygen|Gas-generator|First|KBKhA|Russia|Soyuz-2.1v|2013|RD0110R;14D24;Soyuz 2.1v steering engine;Soyuz 2.1v vernier engine

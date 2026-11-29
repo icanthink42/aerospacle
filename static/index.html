@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guess the daily rocket engine from eight clues.">
+  <title>Aerospacle · Daily engine puzzle</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Aerospacle</h1>
+      <time id="date"></time>
+    </header>
+    <nav class="game-modes" aria-label="Game mode">
+      <a href="/" id="daily-mode">Daily</a>
+      <a href="/?mode=endless" id="endless-mode">Endless</a>
+    </nav>
+    <section class="game" aria-label="Engine puzzle">
+      <section class="results" aria-labelledby="results-title">
+        <div class="game-info">
+          <h2 id="results-title">Daily engine puzzle</h2>
+          <p id="status" role="status">Loading today’s puzzle…</p>
+        </div>
+        <button class="next-round" type="button" hidden>Next engine</button>
+        <div class="board" role="region" tabindex="0" aria-label="Guess results">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Engine</th>
+                <th scope="col">Fuel</th>
+                <th scope="col">Oxidizer</th>
+                <th scope="col">Cycle</th>
+                <th scope="col">Stage</th>
+                <th scope="col">Maker</th>
+                <th scope="col" data-format="flags">Country</th>
+                <th scope="col" data-format="vehicles">Vehicle</th>
+                <th scope="col">First flight</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="board-note">Hover or tap a tile for the full clue.</p>
+      </section>
+      <form id="form">
+        <label for="guess">Search engines</label>
+        <div class="controls">
+          <input id="guess" name="guess" type="text" placeholder="Engine name, model, or vehicle" maxlength="120" autocomplete="off" disabled>
+          <button id="submit" type="submit" disabled>Guess</button>
+        </div>
+        <ul id="suggestions" aria-label="Matching engines" hidden></ul>
+      </form>
+      <section class="picker" aria-labelledby="picker-title">
+        <fieldset class="browse-modes">
+          <legend>Browse engines by</legend>
+          <label><input type="radio" name="browse-mode" value="vehicle" checked>Vehicle</label>
+          <label><input type="radio" name="browse-mode" value="role">Stage</label>
+          <label><input type="radio" name="browse-mode" value="maker">Maker</label>
+        </fieldset>
+        <div class="picker-heading">
+          <h2 id="picker-title" tabindex="-1">Choose a vehicle</h2>
+          <button class="secondary" id="all-groups" type="button" hidden>All vehicles</button>
+        </div>
+        <p id="picker-status" role="status">Loading vehicles…</p>
+        <div class="carousel">
+          <button class="carousel-arrow" id="previous-cards" type="button" aria-label="Previous cards" aria-controls="picker-cards" disabled>‹</button>
+          <div id="picker-cards" class="picker-cards"></div>
+          <button class="carousel-arrow" id="next-cards" type="button" aria-label="Next cards" aria-controls="picker-cards" disabled>›</button>
+        </div>
+        <p id="picker-range" class="picker-range" aria-live="polite"></p>
+      </section>
+      <details>
+        <summary>How to read the clues</summary>
+        <p>✓ means match and × means miss. Booster covers auxiliary boosters. First covers the main first or core stage. Second groups upper stages, including third and kick stages. Spacecraft covers onboard propulsion, landing, and escape. Engines match when they share a stage or, for the vehicle clue, a vehicle. The arrows point from your guess toward the answer. “Not flowned” sorts after any year. For engine families, first flight refers to the earliest flight of the family.</p>
+      </details>
+    </section>
+  </main>
+  <dialog id="win-screen" aria-labelledby="winning-engine" aria-describedby="win-score">
+    <header class="win-heading">
+      <span id="win-number"></span>
+      <button type="button" id="close-result" aria-label="Close result">×</button>
+    </header>
+    <h2 id="winning-engine"></h2>
+    <p id="win-score"></p>
+    <figure id="win-photo"><img alt=""><figcaption>Vehicle photo</figcaption></figure>
+    <dl id="win-facts"></dl>
+    <button type="button" id="copy-result">Copy result</button>
+    <button class="next-round" type="button" hidden>Next engine</button>
+    <p id="copy-status" role="status"></p>
+    <textarea id="share-text" aria-label="Result to copy" rows="6" readonly hidden></textarea>
+  </dialog>
+  <div id="tile-tip" role="tooltip" hidden></div>
+</body>
+</html>

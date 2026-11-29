@@ -1,0 +1,453 @@
+mod vehicles;
+
+use axum::{
+    Json, Router,
+    extract::{Path, Query, State},
+    http::{StatusCode, header},
+    response::Html,
+    routing::{get, post},
+};
+use serde::{Deserialize, Serialize};
+use std::{
+    cmp::Ordering,
+    collections::HashSet,
+    sync::Arc,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+const MAX_GUESSES: usize = 6;
+const FIRST_PUZZLE_DAY: u64 = 20_785; // November 28, 2026 UTC
+const ORIGINAL_ENGINE_COUNT: usize = 81;
+
+#[derive(Serialize)]
+struct Engine {
+    id: &'static str,
+    name: &'static str,
+    fuel: &'static str,
+    oxidizer: &'static str,
+    cycle: &'static str,
+    role: &'static str,
+    maker: &'static str,
+    country: &'static str,
+    vehicles: Vec<&'static str>,
+    year: Option<u16>,
+    aliases: Vec<&'static str>,
+}
+
+impl Engine {
+    fn parse(line: &'static str) -> Self {
+        let fields: Vec<_> = line.split('|').collect();
+        assert_eq!(fields.len(), 11, "invalid engine row: {line}");
+        Self {
+            id: fields[0],
+            name: fields[1],
+            fuel: fields[2],
+            oxidizer: fields[3],
+            cycle: fields[4],
+            role: fields[5],
+            maker: fields[6],
+            country: fields[7],
+            vehicles: fields[8].split(';').collect(),
+            year: (!fields[9].is_empty()).then(|| fields[9].parse().expect("first flight year")),
+            aliases: fields[10].split(';').collect(),
+        }
+    }
+}
+
+fn normalize(value: &str) -> String {
+    value
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .map(|c| c.to_ascii_lowercase())
+        .collect()
+}
+
+struct SearchName {
+    normalized: String,
+    alias: Option<String>,
+}
+
+struct Catalog {
+    engines: Vec<Engine>,
+    names: Vec<Vec<SearchName>>,
+}
+
+impl Catalog {
+    fn load() -> Self {
+        let engines: Vec<_> = include_str!("../data/engines.tsv")
+            .lines()
+            .filter(|line| !line.is_empty() && !line.starts_with('#'))
+            .map(Engine::parse)
+            .collect();
+        let names = engines
+            .iter()
+            .map(|engine| {
+                [engine.name, engine.id]
+                    .into_iter()
+                    .map(|name| (name, false))
+                    .chain(
+                        engine
+                            .aliases
+                            .iter()
+                            .chain(&engine.vehicles)
+                            .map(|&name| (name, true)),
+                    )
+                    .flat_map(|(name, alias)| {
+                        let with_engine = if name.to_ascii_lowercase().ends_with("engine") {
+                            name.to_owned()
+                        } else {
+                            format!("{name} engine")
+                        };
+                        [name.to_owned(), with_engine].map(|label| SearchName {
+                            normalized: normalize(&label),
+                            alias: alias.then_some(label),
+                        })
+                    })
+                    .collect()
+            })
+            .collect();
+        Self { engines, names }
+    }
+
+    fn resolve(&self, guess: &str) -> Option<(&Engine, Option<&str>)> {
+        let guess = normalize(guess);
+        if guess.is_empty() {
+            return None;
+        }
+        if let Some(engine) = self.engines.iter().find(|engine| engine.id == guess) {
+            return Some((engine, None));
+        }
+        let mut matches = self
+            .names
+            .iter()
+            .zip(&self.engines)
+            .filter_map(|(names, engine)| {
+                let (distance, name) = names
+                    .iter()
+                    .map(|name| {
+                        let normalized = &name.normalized;
+                        let distance = if guess == *normalized {
+                            0
+                        } else if guess.len() < 5
+                            || !guess
+                                .bytes()
+                                .filter(u8::is_ascii_digit)
+                                .eq(normalized.bytes().filter(u8::is_ascii_digit))
+                        {
+                            usize::MAX
+                        } else {
+                            strsim::damerau_levenshtein(&guess, normalized)
+                        };
+                        (distance, name)
+                    })
+                    .min_by_key(|entry| entry.0)?;
+                Some((distance, engine, name.alias.as_deref()))
+            })
+            .collect::<Vec<_>>();
+        matches.sort_by_key(|entry| entry.0);
+        let (distance, engine, alias) = *matches.first()?;
+        let budget = match guess.len() {
+            0..=4 => 0,
+            5..=12 => 1,
+            _ => 2,
+        };
+        (distance <= budget && matches.get(1).is_none_or(|next| next.0 > distance))
+            .then_some((engine, alias))
+    }
+
+    fn answer(&self, day: u64) -> &Engine {
+        // Choose a stable daily answer while varying neighboring engine types.
+        let count = if day < 20_787 {
+            // Catalog expansion starts November 30, 2026 UTC.
+            ORIGINAL_ENGINE_COUNT
+        } else {
+            self.engines.len()
+        };
+        &self.engines[(mix(day) % count as u64) as usize]
+    }
+
+    fn endless_answer(&self, round: EndlessRound) -> &Engine {
+        let count = round
+            .pool_size
+            .map_or(ORIGINAL_ENGINE_COUNT, |size| size.get());
+        let mut order: Vec<_> = self.engines.iter().take(count).enumerate().collect();
+        order.sort_unstable_by_key(|(index, _)| mix((u64::from(round.seed) << 32) + *index as u64));
+        order[(round.number.get() as usize - 1) % order.len()].1
+    }
+}
+
+fn mix(value: u64) -> u64 {
+    let mut seed = value.wrapping_add(0x9e3779b97f4a7c15);
+    seed = (seed ^ (seed >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    seed = (seed ^ (seed >> 27)).wrapping_mul(0x94d049bb133111eb);
+    seed ^ (seed >> 31)
+}
+
+fn day() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .expect("system clock")
+        .as_secs()
+        / 86_400
+}
+
+async fn puzzle(State(catalog): State<Arc<Catalog>>) -> Json<serde_json::Value> {
+    let today = day();
+    Json(serde_json::json!({
+        "day": today,
+        "number": today.saturating_sub(FIRST_PUZZLE_DAY) + 1,
+        "max_guesses": MAX_GUESSES,
+        "pool_size": catalog.engines.len(),
+        "original_pool_size": ORIGINAL_ENGINE_COUNT,
+    }))
+}
+
+#[derive(Deserialize)]
+struct Search {
+    q: String,
+}
+
+async fn search(
+    State(catalog): State<Arc<Catalog>>,
+    Query(search): Query<Search>,
+) -> Json<serde_json::Value> {
+    let query = normalize(&search.q);
+    let resolved = (search.q.len() <= 120)
+        .then(|| catalog.resolve(&search.q))
+        .flatten();
+    let mut matches: Vec<_> = catalog
+        .engines
+        .iter()
+        .zip(&catalog.names)
+        .filter_map(|(engine, names)| {
+            if let Some((best, alias)) = resolved
+                && best.id == engine.id
+            {
+                return Some((0, engine, alias));
+            }
+            let (rank, name) = names
+                .iter()
+                .filter_map(|name| {
+                    let rank = if name.normalized == query {
+                        1
+                    } else if name.normalized.starts_with(&query) {
+                        2
+                    } else if name.normalized.contains(&query) {
+                        3
+                    } else {
+                        return None;
+                    };
+                    Some((rank, name))
+                })
+                .min_by_key(|entry| entry.0)?;
+            Some((rank, engine, name.alias.as_deref()))
+        })
+        .collect();
+    matches.sort_by_key(|entry| entry.0);
+    Json(serde_json::json!(
+        matches
+            .into_iter()
+            .map(|(_, engine, alias)| {
+                let (photo, contextual_photo) = vehicles::search_photo(engine);
+                serde_json::json!({
+                    "id": engine.id, "name": engine.name, "role": engine.role, "alias": alias, "unflown": engine.year.is_none(),
+                    "photo": photo, "contextual_photo": contextual_photo,
+                })
+            })
+            .collect::<Vec<_>>()
+    ))
+}
+
+#[derive(Deserialize)]
+struct EndlessRound {
+    seed: u32,
+    number: std::num::NonZeroU32,
+    pool_size: Option<std::num::NonZeroUsize>,
+}
+
+#[derive(Deserialize)]
+struct Play {
+    day: Option<u64>,
+    endless: Option<EndlessRound>,
+    guesses: Vec<String>,
+}
+
+#[derive(Serialize)]
+struct Clue {
+    value: String,
+    result: &'static str,
+}
+
+impl Clue {
+    fn matching(value: impl ToString, matched: bool) -> Self {
+        Self {
+            value: value.to_string(),
+            result: if matched { "match" } else { "miss" },
+        }
+    }
+}
+
+#[derive(Serialize)]
+struct Row<'a> {
+    id: &'a str,
+    name: &'a str,
+    clues: Vec<Clue>,
+}
+
+fn direction(order: Ordering) -> &'static str {
+    match order {
+        Ordering::Less => "lower",
+        Ordering::Equal => "match",
+        Ordering::Greater => "higher",
+    }
+}
+
+fn first_flight(guess: Option<u16>, answer: Option<u16>) -> Clue {
+    let sort_key = |year: Option<u16>| (year.is_none(), year);
+    Clue {
+        value: guess.map_or_else(|| "Not flowned".to_owned(), |year| year.to_string()),
+        result: direction(sort_key(answer).cmp(&sort_key(guess))),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::first_flight;
+
+    #[test]
+    fn first_flight_sorts_unflown_after_every_year() {
+        assert_eq!(first_flight(Some(2025), None).result, "higher");
+        assert_eq!(first_flight(None, Some(2025)).result, "lower");
+        assert_eq!(first_flight(None, None).result, "match");
+        assert_eq!(first_flight(None, None).value, "Not flowned");
+        assert_eq!(first_flight(Some(2025), Some(2024)).result, "lower");
+        assert_eq!(first_flight(Some(2025), Some(2025)).result, "match");
+        assert_eq!(first_flight(Some(2025), Some(2026)).result, "higher");
+    }
+}
+
+async fn play(
+    State(catalog): State<Arc<Catalog>>,
+    Json(play): Json<Play>,
+) -> Result<Json<serde_json::Value>, (StatusCode, &'static str)> {
+    let today = day();
+    let answer = match (play.day, play.endless) {
+        (Some(requested), None) if requested == today => catalog.answer(today),
+        (None, Some(round)) => catalog.endless_answer(round),
+        (Some(_), None) => {
+            return Err((
+                StatusCode::CONFLICT,
+                "A new puzzle is available. Reload to play.",
+            ));
+        }
+        _ => return Err((StatusCode::BAD_REQUEST, "Choose a daily or endless puzzle.")),
+    };
+    if play.guesses.len() > MAX_GUESSES {
+        return Err((StatusCode::BAD_REQUEST, "Too many guesses."));
+    }
+    let mut seen = HashSet::new();
+    let mut rows = Vec::new();
+    let mut won = false;
+    for guess in play.guesses {
+        if won || guess.len() > 120 {
+            return Err((StatusCode::BAD_REQUEST, "Invalid guess history."));
+        }
+        let (engine, _) = catalog.resolve(&guess).ok_or((
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "Choose an engine from the suggestions.",
+        ))?;
+        if !seen.insert(engine.id) {
+            return Err((
+                StatusCode::UNPROCESSABLE_ENTITY,
+                "You already guessed that engine.",
+            ));
+        }
+        won = engine.id == answer.id;
+        rows.push(Row {
+            id: engine.id,
+            name: engine.name,
+            clues: vec![
+                Clue::matching(engine.fuel, engine.fuel == answer.fuel),
+                Clue::matching(engine.oxidizer, engine.oxidizer == answer.oxidizer),
+                Clue::matching(engine.cycle, engine.cycle == answer.cycle),
+                Clue::matching(
+                    engine.role,
+                    engine
+                        .role
+                        .split(" / ")
+                        .any(|role| answer.role.split(" / ").any(|other| other == role)),
+                ),
+                Clue::matching(engine.maker, engine.maker == answer.maker),
+                Clue::matching(engine.country, engine.country == answer.country),
+                Clue::matching(
+                    engine.vehicles.join(", "),
+                    engine.vehicles.iter().any(|v| answer.vehicles.contains(v)),
+                ),
+                first_flight(engine.year, answer.year),
+            ],
+        });
+    }
+    let finished = won || rows.len() == MAX_GUESSES;
+    let result_image = won.then(|| {
+        let (url, vehicle) = vehicles::search_photo(answer);
+        serde_json::json!({ "url": url, "vehicle": vehicle })
+    });
+    Ok(Json(serde_json::json!({
+        "rows": rows,
+        "won": won,
+        "finished": finished,
+        "answer": finished.then_some(answer.name),
+        "result_image": result_image,
+    })))
+}
+
+static FLAGS: include_dir::Dir<'_> = include_dir::include_dir!("$CARGO_MANIFEST_DIR/static/flags");
+
+async fn flag(
+    Path(code): Path<String>,
+) -> Result<([(header::HeaderName, &'static str); 1], &'static [u8]), StatusCode> {
+    let image = FLAGS
+        .get_file(format!("{code}.svg"))
+        .ok_or(StatusCode::NOT_FOUND)?;
+    Ok(([(header::CONTENT_TYPE, "image/svg+xml")], image.contents()))
+}
+
+#[tokio::main]
+async fn main() -> std::io::Result<()> {
+    let catalog = Arc::new(Catalog::load());
+    let app = Router::new()
+        .route(
+            "/",
+            get(|| async { Html(include_str!("../static/index.html")) }),
+        )
+        .route(
+            "/style.css",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+                    include_str!("../static/style.css"),
+                )
+            }),
+        )
+        .route(
+            "/game.js",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+                    include_str!("../static/game.js"),
+                )
+            }),
+        )
+        .route("/flags/{code}", get(flag))
+        .route("/api/puzzle", get(puzzle))
+        .route("/api/vehicles", get(vehicles::list))
+        .route("/vehicles/{id}", get(vehicles::photo))
+        .route("/engines/{id}", get(vehicles::engine_photo))
+        .route("/api/search", get(search))
+        .route("/api/play", post(play))
+        .with_state(catalog);
+    let address = std::env::var("AEROSPACLE_ADDR").unwrap_or_else(|_| "127.0.0.1:3000".into());
+    let listener = tokio::net::TcpListener::bind(address).await?;
+    println!("Aerospacle is running at http://{}", listener.local_addr()?);
+    axum::serve(listener, app).await
+}
