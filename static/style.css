@@ -82,13 +82,39 @@ input::placeholder { color: var(--muted); }
 
 .picker { max-width: 55rem; margin: 1.75rem auto 0; text-align: center; }
 .picker-heading {
-  min-height: 2rem;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
   gap: .25rem .85rem;
-  margin-bottom: .45rem;
+  margin-bottom: .65rem;
+}
+.browse-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 18rem);
+  min-inline-size: 0;
+  margin: 0 auto 1rem;
+  padding: 3px;
+  border: 0;
+  border-radius: .6rem;
+  background: var(--surface);
+}
+.browse-modes label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  margin: 0;
+  border-radius: .4rem;
+  color: var(--muted);
+}
+.browse-modes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.browse-modes label:hover { color: inherit; }
+.browse-modes label:has(:checked) { background: #344357; color: #fff; }
+.browse-modes label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (forced-colors: active) {
+  .browse-modes label:has(:checked) { border-bottom: 3px solid Highlight; }
 }
 #all-groups {
   padding: .15rem 0;
@@ -217,10 +243,3 @@ td.higher, td.lower { background: #604621; }
   .card-detail { font-size: .8rem; }
   .vehicle-photo { aspect-ratio: 1.3; }
 }
-
-.browse-modes { display: inline-flex; gap: .25rem; margin: 0 0 .75rem; padding: .2rem; border: 1px solid var(--line); border-radius: .4rem; }
-.browse-modes legend { padding: 0 .3rem; color: var(--muted); font-size: .8rem; }
-.browse-modes label { position: relative; margin: 0; padding: .35rem .7rem; border-radius: .25rem; cursor: pointer; }
-.browse-modes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.browse-modes label:has(:checked) { background: var(--accent); color: #111a28; }
-.browse-modes label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }

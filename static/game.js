@@ -49,9 +49,9 @@ let history = [];
 let searchVersion = 0;
 const cardsPerPage = 3;
 const browseModes = {
-  vehicle: { title: 'Choose a vehicle', back: 'All vehicles', groups: [] },
-  role: { title: 'Choose a stage', back: 'All stages', groups: [] },
-  maker: { title: 'Choose a maker', back: 'All makers', groups: [] },
+  vehicle: { back: 'All vehicles', groups: [] },
+  role: { back: 'All stages', groups: [] },
+  maker: { back: 'All makers', groups: [] },
 };
 let browseMode = browseModes.vehicle;
 let groupPage = 0;
@@ -387,7 +387,7 @@ function renderCards() {
   const items = selectedGroup?.engines ?? browseMode.groups;
   const start = (selectedGroup ? enginePage : groupPage) * cardsPerPage;
   const end = Math.min(start + cardsPerPage, items.length);
-  pickerTitle.textContent = selectedGroup?.name ?? browseMode.title;
+  pickerTitle.textContent = selectedGroup?.name ?? 'Browse engines';
   allGroups.hidden = !selectedGroup;
   allGroups.textContent = browseMode.back;
   pickerCards.replaceChildren(...items.slice(start, end).map(selectedGroup ? engineCard : groupCard));

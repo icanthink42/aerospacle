@@ -54,16 +54,15 @@
         <ul id="suggestions" aria-label="Matching engines" hidden></ul>
       </form>
       <section class="picker" aria-labelledby="picker-title">
-        <fieldset class="browse-modes">
-          <legend>Browse engines by</legend>
+        <div class="picker-heading">
+          <h2 id="picker-title" tabindex="-1">Browse engines</h2>
+          <button class="secondary" id="all-groups" type="button" hidden>All vehicles</button>
+        </div>
+        <fieldset class="browse-modes" aria-label="Browse engines by">
           <label><input type="radio" name="browse-mode" value="vehicle" checked>Vehicle</label>
           <label><input type="radio" name="browse-mode" value="role">Stage</label>
           <label><input type="radio" name="browse-mode" value="maker">Maker</label>
         </fieldset>
-        <div class="picker-heading">
-          <h2 id="picker-title" tabindex="-1">Choose a vehicle</h2>
-          <button class="secondary" id="all-groups" type="button" hidden>All vehicles</button>
-        </div>
         <p id="picker-status" role="status">Loading vehicles…</p>
         <div class="carousel">
           <button class="carousel-arrow" id="previous-cards" type="button" aria-label="Previous cards" aria-controls="picker-cards" disabled>‹</button>
