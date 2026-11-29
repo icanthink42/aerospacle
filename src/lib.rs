@@ -7,7 +7,7 @@ use axum::{
     response::Html,
     routing::{get, post},
 };
-use chrono::{DateTime, NaiveTime, Utc};
+use chrono::{DateTime, NaiveDate, NaiveTime, Utc};
 use chrono_tz::{America::Los_Angeles, Tz};
 use serde::{Deserialize, Serialize};
 use std::{cmp::Ordering, collections::HashSet, sync::Arc};
@@ -67,6 +67,7 @@ struct SearchName {
 struct Catalog {
     engines: Vec<Engine>,
     names: Vec<Vec<SearchName>>,
+    daily_pools: Vec<(u64, usize)>,
 }
 
 impl Catalog {
@@ -103,7 +104,35 @@ impl Catalog {
                     .collect()
             })
             .collect();
-        Self { engines, names }
+        let mut daily_pools = Vec::new();
+        for line in include_str!("../data/daily-pools.tsv").lines() {
+            if line.starts_with('#') || line.is_empty() {
+                continue;
+            }
+            let (date, count) = line.split_once('|').expect("invalid daily pool row");
+            let day = date
+                .parse::<NaiveDate>()
+                .expect("Pacific date")
+                .to_epoch_days() as u64;
+            let count = count.parse::<usize>().expect("daily pool size");
+            assert!((1..=engines.len()).contains(&count), "invalid pool: {line}");
+            assert!(
+                daily_pools
+                    .last()
+                    .is_none_or(|&(last_day, last_count)| { day > last_day && count > last_count }),
+                "daily pools must grow in date order: {line}"
+            );
+            daily_pools.push((day, count));
+        }
+        assert_eq!(
+            daily_pools.first(),
+            Some(&(FIRST_PUZZLE_DAY, ORIGINAL_ENGINE_COUNT))
+        );
+        Self {
+            engines,
+            names,
+            daily_pools,
+        }
     }
 
     fn resolve(&self, guess: &str) -> Option<(&Engine, Option<&str>)> {
@@ -153,13 +182,12 @@ impl Catalog {
     }
 
     fn answer(&self, day: u64) -> &Engine {
-        // Choose a stable daily answer while varying neighboring engine types.
-        let count = if day < 20_787 {
-            // Catalog expansion starts November 30, 2026.
-            ORIGINAL_ENGINE_COUNT
-        } else {
-            self.engines.len()
-        };
+        let count = self
+            .daily_pools
+            .iter()
+            .rev()
+            .find(|&&(start, _)| start <= day)
+            .map_or(ORIGINAL_ENGINE_COUNT, |&(_, count)| count);
         &self.engines[(mix(day) % count as u64) as usize]
     }
 
@@ -443,8 +471,41 @@ pub fn router() -> Router {
 
 #[cfg(test)]
 mod tests {
-    use super::{daily_window, first_flight};
+    use super::{Catalog, Engine, compare, daily_window, first_flight, mix};
     use chrono::{DateTime, Duration, Utc};
+
+    #[test]
+    fn catalog_growth_preserves_daily_answers_until_activation() {
+        let mut catalog = Catalog::load();
+        let &(last_day, count) = catalog.daily_pools.last().unwrap();
+        catalog.engines.truncate(count);
+        let next_count = (count + 1) as u64;
+        // Pick a day where using the live catalog size would select the new engine.
+        let today = (last_day..)
+            .find(|day| mix(*day) % next_count == count as u64)
+            .unwrap();
+        let answer = catalog.answer(today);
+        let saved_clues = serde_json::to_value(compare(&catalog.engines[0], answer)).unwrap();
+        let original_id = answer.id;
+        catalog.engines.push(Engine::parse(
+            "example|Example engine|Hydrogen|Liquid oxygen|Expander|Second|Example maker|United States|Example vehicle||Example",
+        ));
+        assert_eq!(catalog.answer(today).id, original_id);
+
+        catalog.daily_pools.push((today + 1, count + 1));
+        let answer = catalog.answer(today);
+        assert_eq!(answer.id, original_id);
+        assert_eq!(
+            serde_json::to_value(compare(&catalog.engines[0], answer)).unwrap(),
+            saved_clues
+        );
+        for day in today + 1..today + 100 {
+            assert_eq!(
+                catalog.answer(day).id,
+                catalog.engines[(mix(day) % next_count) as usize].id
+            );
+        }
+    }
 
     #[test]
     fn daily_puzzle_changes_at_pacific_midnight_across_dst() {
