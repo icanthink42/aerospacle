@@ -135,13 +135,25 @@ impl Catalog {
         }
     }
 
-    fn resolve(&self, guess: &str) -> Option<(&Engine, Option<&str>)> {
-        let guess = normalize(guess);
+    fn resolve(&self, input: &str) -> Option<(&Engine, Option<&str>)> {
+        let guess = normalize(input);
         if guess.is_empty() {
             return None;
         }
         if let Some(engine) = self.engines.iter().find(|engine| engine.id == guess) {
-            return Some((engine, None));
+            let typed = input.trim();
+            let alias = if typed.eq_ignore_ascii_case(engine.id)
+                || typed.eq_ignore_ascii_case(engine.name)
+            {
+                None
+            } else {
+                engine
+                    .aliases
+                    .iter()
+                    .copied()
+                    .find(|alias| alias.eq_ignore_ascii_case(typed))
+            };
+            return Some((engine, alias));
         }
         let mut matches = self
             .names
@@ -473,6 +485,15 @@ pub fn router() -> Router {
 mod tests {
     use super::{Catalog, Engine, compare, daily_window, first_flight, mix};
     use chrono::{DateTime, Duration, Utc};
+
+    #[test]
+    fn human_alias_can_normalize_to_the_saved_engine_id() {
+        let catalog = Catalog::load();
+        let (engine, alias) = catalog.resolve("Gemini retro").unwrap();
+        assert_eq!(engine.id, "geminiretro");
+        assert_eq!(alias, Some("Gemini retro"));
+        assert_eq!(catalog.resolve(engine.id).unwrap().1, None);
+    }
 
     #[test]
     fn catalog_growth_preserves_daily_answers_until_activation() {
