@@ -103,14 +103,14 @@ input::placeholder { color: var(--muted); }
 .carousel-arrow {
   display: grid;
   place-items: center;
-  width: clamp(1.55rem, 5vw, 2.4rem);
-  height: 2.45rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
-  border: 0;
-  border-radius: .3rem;
-  background: transparent;
-  color: #c0cbda;
-  font-size: 1.85rem;
+  border: 1px solid #475468;
+  border-radius: .4rem;
+  background: var(--surface);
+  color: inherit;
+  font-size: 2.25rem;
   line-height: 1;
 }
 .carousel-arrow:enabled:hover { background: #262e3b; }
@@ -143,7 +143,7 @@ input::placeholder { color: var(--muted); }
 .card-detail, .picker-range { font-size: .875rem; font-weight: 400; color: var(--muted); }
 .picker-range { min-height: 1.25rem; margin-top: .7rem; font-variant-numeric: tabular-nums; }
 
-.results { --tile: clamp(3.5rem, 6vw, 4.4rem); --gutter: .22rem; width: min(100%, calc(9 * var(--tile) + 10 * var(--gutter))); margin: 0 auto 1.25rem; }
+.results { --max-tile: clamp(3.5rem, 6vw, 4.4rem); --gutter: .22rem; width: min(100%, calc(9 * var(--max-tile) + 10 * var(--gutter))); margin: 0 auto 1.25rem; }
 .game-info { display: flex; justify-content: space-between; gap: .5rem 1rem; align-items: baseline; margin-bottom: .5rem; }
 #status, .board-note { color: var(--muted); font-size: .875rem; }
 .board-note { text-align: center; margin-top: .45rem; }
@@ -172,10 +172,10 @@ input::placeholder { color: var(--muted); }
 #copy-status { text-align: center; font-size: .85rem; }
 #copy-status:not(:empty), #share-text { margin-top: .6rem; }
 #share-text { width: 100%; }
-.board { overflow-x: auto; }
-table { width: calc(9 * var(--tile) + 10 * var(--gutter)); table-layout: fixed; border-spacing: var(--gutter); text-align: center; }
+.board { container-type: inline-size; }
+.board table { --tile: calc((100cqi - 10 * var(--gutter)) / 9); width: 100%; table-layout: fixed; border-spacing: var(--gutter); text-align: center; }
 thead th { font-size: .76rem; line-height: 1.1; padding: .3rem 0; color: var(--muted); }
-tbody td, tbody th { width: var(--tile); height: var(--tile); padding: 0; border-radius: .15rem; }
+tbody td, tbody th { height: var(--tile); padding: 0; border-radius: .15rem; }
 td.clue, th.engine { background: #2a323e; }
 td.match, th.engine.match { background: #235842; }
 td.higher, td.lower { background: #604621; }
@@ -205,6 +205,14 @@ td.higher, td.lower { background: #604621; }
 
 @media (max-width: 36rem) {
   main { width: calc(100% - 1.25rem); padding-top: 1.4rem; }
+  .results { --gutter: 2px; }
+  thead th { font-size: clamp(.625rem, 2.9cqi, .75rem); }
+  thead th[data-short] span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  thead th[data-short]::after { content: attr(data-short) / ""; }
+  .carousel { column-gap: .25rem; }
+  .tile-face { font-size: clamp(.625rem, 2.9cqi, .75rem); line-height: 1; padding: 0; gap: 1px; }
+  .country-flags { flex-wrap: nowrap; gap: 1px; }
+  .country-flags img { width: min(1rem, 4cqi); height: auto; }
   .card-caption { font-size: .85rem; }
   .card-detail { font-size: .8rem; }
   .vehicle-photo { aspect-ratio: 1.3; }
