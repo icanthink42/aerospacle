@@ -79,3 +79,4 @@
 - [V-2 combustion chamber · Smithsonian National Air and Space Museum, A19601992000](https://airandspace.si.edu/collection-objects/combustion-chamber-rocket-motor-liquid-fuel-v-2/nasm_A19601992000)
 - [RD-0120 at the Tsiolkovsky museum, Kaluga](https://commons.wikimedia.org/wiki/File:RD-0120_in_Kaluga_2.jpg) · Stolbovsky · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · resized and converted to WebP
 - [RD-0146 · KBKhA engine photograph](https://kbkha.ru/images/engines/24_zhrd_rd-0146.jpg)
+- [NERVA XE cold-flow assembly arriving at the test stand · AEC/NASA, GPN-2002-000143](https://www.flickr.com/photos/nasacommons/16316242840) · resized and converted to WebP

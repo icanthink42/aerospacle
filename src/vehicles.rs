@@ -29,7 +29,8 @@ const VEHICLES: &[Vehicle] = &[
         "saturn-v",
         "Saturn V",
         "Apollo Service Module",
-        "Apollo Lunar Module"
+        "Apollo Lunar Module",
+        "Saturn V nuclear upper stage (proposed)"
     ),
     vehicle!("falcon-9", "Falcon 9"),
     vehicle!("space-shuttle", "Space Shuttle"),
@@ -93,6 +94,7 @@ const VEHICLES: &[Vehicle] = &[
     ),
     vehicle!("aggregat-a4", "Aggregat A4 (V-2)"),
     vehicle!("energia", "Energia"),
+    vehicle!("sntp", "SNTP upper stage (proposed)"),
 ];
 
 #[derive(Serialize)]
@@ -125,6 +127,7 @@ pub async fn list(State(catalog): State<Arc<Catalog>>) -> Json<Vec<VehicleCard>>
                     "eutelsat-172b" => Some("Spacecraft illustration"),
                     "voyager" => Some("Voyager illustration"),
                     "nasa-electric" => Some("Dawn spacecraft model"),
+                    "sntp" => Some("Sandia research facility"),
                     "ad-astra" => Some("VASIMR ground test hardware"),
                     "aggregat-a2" => Some("A2 museum replica"),
                     "aggregat-a3-a5" => Some("A3 at Kummersdorf"),

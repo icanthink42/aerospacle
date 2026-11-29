@@ -98,11 +98,13 @@ const shortLabels = {
   'New Shepard': 'NS', 'Deep Space 1': 'DS1', 'Vulcan Centaur': 'VC',
   'Walther Zarges': 'WZ', 'German Army Ordnance': 'HWA',
   'Aggregat A2': 'A2', 'Aggregat A3': 'A3', 'Aggregat A5': 'A5', 'Aggregat A4 (V-2)': 'V-2',
+  'Nuclear thermal': 'NTP', 'SNTP upper stage (proposed)': 'SNTP',
+  'Saturn V nuclear upper stage (proposed)': 'S-V', 'Grumman': 'GRUM',
   'Not flowned': 'N/F', 'Unknown': 'N/A',
 };
 
 const engineLabels = {
-  s5400: '11D33',
+  s5400: '11D33', nerva: 'NERVA', timberwind: 'TW',
   aggregata2: 'A2', aggregata3: 'A3/5', aggregata4: 'V-2',
   ccesrm: 'CCE', castor4axl: '4A-XL', r1e: 'R-1E', srba: 'SRB-A',
   rd0107: '0107', rd0110r: '0110R', rd0120: '0120', rd0146: '0146',
