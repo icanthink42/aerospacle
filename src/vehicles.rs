@@ -94,6 +94,7 @@ const VEHICLES: &[Vehicle] = &[
     ),
     vehicle!("aggregat-a4", "Aggregat A4 (V-2)"),
     vehicle!("x-15", "X-15"),
+    vehicle!("black-arrow", "Black Arrow"),
     vehicle!("energia", "Energia"),
     vehicle!("sntp", "SNTP upper stage (proposed)"),
 ];

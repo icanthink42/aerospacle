@@ -83,3 +83,6 @@
 - [Twin XLR-11 interim installation · Smithsonian National Air and Space Museum, A19630364000](https://airandspace.si.edu/collection-objects/rocket-engines-liquid-fuel-dual-xlr-11-x-15-interim-engine-pair/nasm_A19630364000)
 - [XLR99-RM-1 Pioneer · Smithsonian National Air and Space Museum, A19930368000](https://airandspace.si.edu/collection-objects/thiokol-xlr99-rm-1-pioneer-rocket-motor/nasm_A19930368000)
 - [X-15 nose thruster outlets · Eric Long, Smithsonian National Air and Space Museum, SI-2007-12580](https://ids.si.edu/ids/deliveryService?id=NASM-SI-2007-12580)
+- [Gamma 8 on Black Arrow’s first stage](https://commons.wikimedia.org/wiki/File:Gamma_8_rocket_engine_on_Black_Arrow_1st_stage.jpg) · Andy Dingley · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · resized and converted to WebP under the same license
+- [Gamma 2 at the National Space Centre](https://commons.wikimedia.org/wiki/File:Gamma_2_engine.jpg) · James Humphreys (SalopianJames) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · resized and converted to WebP under the same license
+- [Waxwing upper-stage motor](https://commons.wikimedia.org/wiki/File:Waxwing_upper_stage.jpg) · Andy Dingley · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · resized and converted to WebP under the same license
